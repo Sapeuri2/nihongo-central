@@ -40,6 +40,17 @@ for (const appli of APPLIS) {
     for (const m of lire('index.html').matchAll(/(?:src|href)="([^"#:]+)"/g)) assert.ok(existsSync(join(dir, m[1])), `index.html cite ${m[1]}`);
   });
 
+  test(`${appli} : chaque nom importé est bien exporté par son module`, () => {
+    for (const f of jsDu(dir)) {
+      for (const m of lire(`js/${f}`).matchAll(/import \{([^}]+)\} from '\.\/([^']+)'/g)) {
+        const cible = lire(`js/${m[2]}`);
+        for (const n of m[1].split(',').map(s => s.trim()).filter(Boolean)) {
+          assert.match(cible, new RegExp(`export (async function|function|const|let) ${n}\\b`), `js/${f} importe ${n} de ${m[2]}, qui ne l'exporte pas`);
+        }
+      }
+    }
+  });
+
   test(`${appli} : config.js ne contient que des valeurs (pas de logique)`, () => {
     const cfg = lire('js/config.js');
     assert.ok(!/\b(import|function|=>|localStorage|document)\b/.test(cfg.replace(/\/\/.*$/gm, '')), 'config.js doit rester une liste de valeurs');
