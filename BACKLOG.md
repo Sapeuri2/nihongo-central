@@ -9,9 +9,11 @@ Applis : G = grammaire, V = vocabulaire, K = kanji, C = central.
 | --- | --- | --- | --- | --- |
 | P0 | État des lieux | G V K | — | fait (2026-11-10) |
 | P1 | Détacher les applis de la grammaire : `tools/maj-moteur.sh` supprimé, `MOTEUR.md` et `README.md` à jour, `tools/test-parcours.mjs` dans les trois applis. Aucun changement de `js/`, `css/`, `sw.js`, `index.html`, `data/` | G V K | code | fait (2026-11-10) |
-| P2 | Relier les applis à nihongo-central : noyau + code propre à chaque appli + outil de déploiement + tests ; lecture tolérante aux champs inconnus ; découpage de `js/app.js` | G V K C | code | à valider |
+| P2.1 | Noyau et code propre aux applis dans nihongo-central, outil de déploiement (`tools/deployer.mjs`), tests ; déploiement à vide (seul `moteur-version.json` ajouté) | G V K C | code | fait (2026-11-10, moteur 38bdf5e) |
+| P2.2 | Progression et Ma liste gardent les champs inconnus ; données illisibles mises de côté (`<clé>:secours`) | G V K | code | fait (2026-11-10, moteur 144c7bd) |
+| P2.3 | `js/app.js` découpé en 11 modules, sans changement visible (scénario avant/après identique) | G V K | code | fait (2026-11-10, moteur d8b0b4c) |
 
-## Demandes de l'utilisateur (après la phase 2)
+## Demandes de l'utilisateur (prochaine étape : les préciser)
 
 | # | Demande | Applis | Type | Statut | Questions |
 | --- | --- | --- | --- | --- | --- |

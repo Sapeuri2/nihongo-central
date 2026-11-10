@@ -1,6 +1,6 @@
 # Architecture
 
-État au 2026-11-10, après la phase 1 (applis détachées de la grammaire). Mis à jour à chaque changement.
+État au 2026-11-10, après la phase 2 (code centralisé dans ce dépôt, déployé par un outil). Mis à jour à chaque changement.
 
 ## Vue d'ensemble
 
@@ -29,7 +29,17 @@ et installables sur le téléphone.
 
 | Fichier | Rôle | Géré par |
 | --- | --- | --- |
-| `js/app.js` (~1140 lignes) | Tout le comportement : chargement du cours, étapes, tirage, séries, vues, routage `#/…`, bulle des points clés, Ma liste (vues + révision) | central |
+| `js/app.js` | Point d'entrée : routage `#/…`, clics, clavier, démarrage | central |
+| `js/contexte.js` | État partagé : `ctx.C` (cours chargé), `ctx.session` (série en cours), `ctx.prevHash`, `ctx.render`, `go()` | central |
+| `js/cours.js` | Chargement du cours : manifeste, blocs, leçons, tests, examens, points clés | central |
+| `js/progression.js` | Étapes ouvertes ou faites, libellés, maîtrise des leçons, exercices à revoir | central |
+| `js/tirage.js` | Hasard pondéré (ce qui a été raté revient plus), composition des tests et examens | central |
+| `js/points-cles.js` | Questions des points clés (surprises, tests, défi éclair) | central |
+| `js/seance.js` | Séries d'exercices : démarrage, réponses, suite automatique, fin, sauvegarde et reprise | central |
+| `js/vues.js` | Vues HTML : accueil, mots, sections, leçon, question, retour, résultat, réglages | central |
+| `js/ma-liste.js` | Ma liste côté interface : étoile, page `#/liste`, questions de révision | central |
+| `js/bulle.js` | Bulle et antisèche des points clés | central |
+| `js/ui.js` | Pourcentage, barre de maîtrise, message bref | central |
 | `js/state.js` | Progression (`localStorage`), répétition espacée (Leitner 0–5 : 0/1/3/7/16/35 j), fusion entre appareils, 🔥 | central |
 | `js/sync.js` | Synchro via Gist GitHub (progression de l'appli + Ma liste) | central |
 | `js/liste.js` | Ma liste : stockage commun, fusion, export Anki/JSON | central |
@@ -39,15 +49,33 @@ et installables sur le téléphone.
 | `tools/verifier.mjs` | Contrôle du contenu (lance `tools/verifier-appli.mjs` s'il existe) | central |
 | `tools/test-parcours.mjs` | Tout le parcours dans Chromium au format téléphone (erreurs JS, débordements) | central |
 | `js/config.js` | Clés de stockage + réglages pédagogiques (valeurs seulement) | central |
+| `moteur-version.json` | Écrit par l'outil de déploiement : version + empreinte de chaque fichier géré | central (outil) |
 | `css/theme.css`, `index.html`, `manifest.webmanifest`, `icons/` | Couleur, nom, icône | central |
 | Vocabulaire : `js/memo.js`, `css/memo.css` | Bulle い/な/て (antisèche, quiz, rappels surprise) | central |
 | Vocabulaire : `tools/test-parcours-init.js` | Coupe les rappels surprise pendant le test | central |
 | `data/` | Le contenu | instance |
 | Générateurs et contrôles du contenu | Grammaire : `tools/generer-*.mjs` ; vocabulaire : `tools/contenu/`, `tools/kanji.mjs`, `tools/verifier-appli.mjs` ; kanji : `tools/generer-kanji.mjs`, `tools/ordre-kanji.mjs`, `tools/verifier-appli.mjs` | instance |
 
-Version du moteur dans les trois applis : **720473c** (grammaire, 2026-11-04), identique octet pour octet,
-plus la nouvelle version commune de `tools/test-parcours.mjs` (2026-11-10). Les fichiers du moteur ne sont plus
-recopiés depuis la grammaire (`tools/maj-moteur.sh` supprimé).
+La version déployée est écrite dans `moteur-version.json` de chaque appli (commit de nihongo-central).
+Les trois applis ont toujours le même noyau.
+
+### Dépendances entre modules (sans cycle)
+
+Chaque module n'importe que ceux des lignes au-dessus de lui :
+
+| Module | Importe (en plus de text, state, sync, liste, config) |
+| --- | --- |
+| `contexte`, `cours`, `ui` | — |
+| `progression`, `tirage` | contexte |
+| `points-cles` | contexte, progression, tirage |
+| `seance` | contexte, progression, tirage, points-cles |
+| `ma-liste` | contexte, tirage, seance, ui |
+| `vues` | contexte, progression, tirage, points-cles, seance, ui, ma-liste |
+| `bulle` | contexte, points-cles, vues |
+| `app` | tous |
+
+Pour ajouter une fonction : la mettre dans le module de son thème, l'exporter, l'importer là où elle sert ;
+ne jamais créer de cycle d'imports (un module n'importe jamais un module plus bas dans ce tableau).
 
 ### Dépendances du code propre à une appli
 
@@ -89,28 +117,46 @@ et `nihongo-ma-liste.json` (commun). Chaque Gist est retrouvé par le nom de son
 - Ma liste (`liste.js`) : `{ v: 1, items: {id: {id, jp, kana, fr, app, src, at, log, base, stats}}, supprimes: {id: date} }`.
   Fusion : réunion des mots et des réponses, un mot retiré ne revient pas sauf s'il est rajouté après.
 
-## Risques connus (à traiter en phase 2)
+## Règles pour ne jamais casser la progression
 
-1. `normalize` (progression) et `normItem` (Ma liste) **suppriment les champs inconnus**. Une ancienne version
-   encore ouverte (onglet, téléphone) effacerait un nouveau champ puis le pousserait dans le Gist.
-   → rendre la lecture tolérante aux champs inconnus **avant** d'ajouter des données.
-2. Ma liste est commune : tout changement de son format doit être déployé **dans les trois applis en même temps**.
-3. `sw.js` précharge une liste de fichiers (`CORE`) : un fichier manquant bloque l'installation du nouveau service worker.
-4. Un site central sur la même origine pourra **lire** les clés des applis, mais ne doit jamais les **écrire**.
-5. La clé GitHub (droit gist) est dans `localStorage`, lisible par toute page de l'origine : aucun script extérieur sur ces sites.
+1. **Lecture tolérante** : `state.js` et `liste.js` gardent les champs qu'ils ne connaissent pas (lecture et fusion ;
+   si les deux côtés en ont, celui du Gist l'emporte). Une nouvelle donnée peut donc être ajoutée sans risque…
+2. … **à condition** de lui donner sa propre règle de fusion dans la version qui l'introduit (ex. étoiles des leçons :
+   réunion des deux appareils, avec une trace datée des retraits, comme `supprimes` dans Ma liste).
+3. Ma liste est commune : le noyau est **toujours déployé dans les trois applis en même temps** (outil de déploiement).
+4. Données illisibles sur l'appareil : mises de côté dans `<clé>:secours` au lieu d'être écrasées.
+5. `sw.js` : tout fichier ajouté au code doit être ajouté à `CORE` (contrôlé par les tests et l'outil).
+6. Un site central sur la même origine pourra **lire** les clés des applis, jamais les **écrire**. Préfixe réservé : `nc-`.
+7. La clé GitHub (droit gist) est dans `localStorage`, lisible par toute page de l'origine : aucun script extérieur.
 
-## Tests
+## Tests et déploiement
 
-- `node tools/verifier.mjs` : contenu.
-- `node tools/test-parcours.mjs` (option `ETAPES=n`) : tout le parcours au format téléphone (Pixel 7), navigateur neuf.
-  Durée : ~2 min 30 pour la grammaire et le vocabulaire, plus long pour les kanji.
+Dans nihongo-central :
+- `node --test tests/*.test.mjs` : fusions de la progression et de Ma liste (comparées aux résultats de référence
+  calculés avec 720473c, `tests/attendus/`), relecture au démarrage, champs inconnus, copie de secours,
+  clés protégées (`tools/proteges.mjs`), cache hors ligne, imports et exports, dépendances de la bulle du vocabulaire.
+- `node tests/instantanes.mjs <appli> <dossier central> <sortie.json>` : scénario fixe dans Chromium (heure et hasard
+  figés) ; HTML de chaque écran + localStorage final. Deux versions du code qui se comportent pareil donnent le même
+  fichier : à lancer avant et après tout changement censé être invisible (`git worktree add` pour l'ancienne version).
+- Contrôle des noms indéfinis : ESLint (`no-undef`, `no-unused-vars`) sur `noyau/js` et `applis/*/js` (hors dépôt).
 
-## Organisation cible (phase 2, proposition en attente d'accord)
+Dans chaque appli : `node tools/verifier.mjs` et `node tools/test-parcours.mjs` (option `ETAPES=n`), format téléphone.
+Durée du parcours complet : ~2 min 30 (grammaire, vocabulaire), ~13 min (kanji).
+
+Déployer (depuis nihongo-central, les dépôts des applis clonés à côté) :
+```sh
+node tools/deployer.mjs --rapide                     # essai : copie, contrôles, tests courts, puis remise en état
+node tools/deployer.mjs --pousser --message "Moteur {version} : …"   # tests complets, commit + push si tout est vert
+```
+L'outil refuse : un dépôt central non commité, un dépôt d'appli pas propre ou pas sur `main`, un fichier de code
+modifié dans une appli depuis le dernier déploiement, une clé de stockage changée, un fichier manquant (cache, imports).
+
+## Organisation
 
 ```
 nihongo-central/
-  noyau/          moteur commun, seule source de vérité
-  applis/<appli>/ code propre à chaque appli
-  tests/          tests du noyau (fusions, compatibilité des formats)
-  tools/deployer.mjs   déploie noyau + code propre dans les trois dépôts, teste, pousse
+  noyau/            moteur commun (js/, css/style.css, sw.js, tools/verifier.mjs, tools/test-parcours.mjs, MOTEUR.md)
+  applis/<appli>/   code propre : js/config.js, css/theme.css, index.html, manifeste, icônes ; vocabulaire : bulle
+  tests/            tests du noyau + scénario de non-régression
+  tools/            deployer.mjs, proteges.mjs
 ```
