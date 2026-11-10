@@ -1,0 +1,921 @@
+{
+ "progression": {
+  "pc+tel": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-01": {
+     "done": true,
+     "best": 0.9,
+     "t": 1000
+    },
+    "n5-02": {
+     "done": true,
+     "best": 0.8,
+     "t": 3000
+    },
+    "n5-03": {
+     "done": true,
+     "best": 1,
+     "t": 4500
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": true,
+     "best": 0.85,
+     "attempts": 2,
+     "t": 4600
+    },
+    "mini-n5-b02": {
+     "passed": false,
+     "best": 0.6,
+     "attempts": 1,
+     "t": 4700
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 3,
+     "due": 9000,
+     "seen": 4,
+     "ok": 3,
+     "ko": 1,
+     "t": 2600
+    },
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    },
+    "n5-03-e01": {
+     "box": 1,
+     "due": 8000,
+     "seen": 1,
+     "ok": 1,
+     "ko": 0,
+     "t": 4400
+    }
+   },
+   "settings": {
+    "furigana": true,
+    "t": 600,
+    "bubble": false
+   },
+   "stats": {
+    "streak": 3,
+    "best": 12,
+    "t": 4000
+   }
+  },
+  "tel+pc": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-02": {
+     "done": true,
+     "best": 0.8,
+     "t": 3000
+    },
+    "n5-03": {
+     "done": true,
+     "best": 1,
+     "t": 4500
+    },
+    "n5-01": {
+     "done": true,
+     "best": 0.9,
+     "t": 1000
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": true,
+     "best": 0.85,
+     "attempts": 2,
+     "t": 4600
+    },
+    "mini-n5-b02": {
+     "passed": false,
+     "best": 0.6,
+     "attempts": 1,
+     "t": 4700
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 3,
+     "due": 9000,
+     "seen": 4,
+     "ok": 3,
+     "ko": 1,
+     "t": 2600
+    },
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    },
+    "n5-03-e01": {
+     "box": 1,
+     "due": 8000,
+     "seen": 1,
+     "ok": 1,
+     "ko": 0,
+     "t": 4400
+    }
+   },
+   "settings": {
+    "furigana": true,
+    "t": 600,
+    "bubble": false
+   },
+   "stats": {
+    "streak": 3,
+    "best": 12,
+    "t": 4000
+   }
+  },
+  "pc+telReset": {
+   "v": 1,
+   "resetAt": 2700,
+   "lessons": {
+    "n5-02": {
+     "done": false,
+     "best": 0.5,
+     "t": 3000
+    },
+    "n5-03": {
+     "done": true,
+     "best": 1,
+     "t": 4500
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": true,
+     "best": 0.85,
+     "attempts": 1,
+     "t": 4600
+    },
+    "mini-n5-b02": {
+     "passed": false,
+     "best": 0.6,
+     "attempts": 1,
+     "t": 4700
+    }
+   },
+   "items": {
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    },
+    "n5-03-e01": {
+     "box": 1,
+     "due": 8000,
+     "seen": 1,
+     "ok": 1,
+     "ko": 0,
+     "t": 4400
+    }
+   },
+   "settings": {
+    "furigana": true,
+    "t": 600,
+    "bubble": false
+   },
+   "stats": {
+    "streak": 3,
+    "best": 12,
+    "t": 4000
+   }
+  },
+  "pc+rien": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-01": {
+     "done": true,
+     "best": 0.9,
+     "t": 1000
+    },
+    "n5-02": {
+     "done": false,
+     "best": 0.5,
+     "t": 3000
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": false,
+     "best": 0.7,
+     "attempts": 2,
+     "t": 2000
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 2,
+     "due": 5000,
+     "seen": 3,
+     "ok": 2,
+     "ko": 1,
+     "t": 1500
+    },
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    }
+   },
+   "settings": {
+    "furigana": false,
+    "t": 500
+   },
+   "stats": {
+    "streak": 3,
+    "best": 10,
+    "t": 4000
+   }
+  },
+  "rien+tel": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-02": {
+     "done": true,
+     "best": 0.8,
+     "t": 2500
+    },
+    "n5-03": {
+     "done": true,
+     "best": 1,
+     "t": 4500
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": true,
+     "best": 0.85,
+     "attempts": 1,
+     "t": 4600
+    },
+    "mini-n5-b02": {
+     "passed": false,
+     "best": 0.6,
+     "attempts": 1,
+     "t": 4700
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 3,
+     "due": 9000,
+     "seen": 4,
+     "ok": 3,
+     "ko": 1,
+     "t": 2600
+    },
+    "n5-02-e03": {
+     "box": 1,
+     "due": 3000,
+     "seen": 1,
+     "ok": 1,
+     "ko": 0,
+     "t": 2000
+    },
+    "n5-03-e01": {
+     "box": 1,
+     "due": 8000,
+     "seen": 1,
+     "ok": 1,
+     "ko": 0,
+     "t": 4400
+    }
+   },
+   "settings": {
+    "furigana": true,
+    "t": 600,
+    "bubble": false
+   },
+   "stats": {
+    "streak": 0,
+    "best": 12,
+    "t": 3000
+   }
+  },
+  "ancien+pc": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-01": {
+     "done": true,
+     "best": 0.9,
+     "t": 1000
+    },
+    "n5-02": {
+     "done": false,
+     "best": 0.5,
+     "t": 3000
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": false,
+     "best": 0.7,
+     "attempts": 2,
+     "t": 2000
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 2,
+     "due": 5000,
+     "seen": 3,
+     "ok": 2,
+     "ko": 1,
+     "t": 1500
+    },
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    }
+   },
+   "settings": {
+    "furigana": false,
+    "t": 500
+   },
+   "stats": {
+    "streak": 3,
+    "best": 10,
+    "t": 4000
+   }
+  },
+  "pc+pc": {
+   "v": 1,
+   "resetAt": 0,
+   "lessons": {
+    "n5-01": {
+     "done": true,
+     "best": 0.9,
+     "t": 1000
+    },
+    "n5-02": {
+     "done": false,
+     "best": 0.5,
+     "t": 3000
+    }
+   },
+   "tests": {
+    "n5-b01": {
+     "passed": false,
+     "best": 0.7,
+     "attempts": 2,
+     "t": 2000
+    }
+   },
+   "items": {
+    "n5-01-e01": {
+     "box": 2,
+     "due": 5000,
+     "seen": 3,
+     "ok": 2,
+     "ko": 1,
+     "t": 1500
+    },
+    "n5-02-e03": {
+     "box": 0,
+     "due": 3100,
+     "seen": 1,
+     "ok": 0,
+     "ko": 1,
+     "t": 3100
+    }
+   },
+   "settings": {
+    "furigana": false,
+    "t": 500
+   },
+   "stats": {
+    "streak": 3,
+    "best": 10,
+    "t": 4000
+   }
+  }
+ },
+ "liste": {
+  "pc+tel": {
+   "v": 1,
+   "items": {
+    "日本": {
+     "id": "日本",
+     "jp": "{日本|にほん}",
+     "kana": "にほん",
+     "fr": "Japon",
+     "app": [
+      "kanji",
+      "vocabulaire"
+     ],
+     "src": "k5-01-日本-lecture",
+     "at": 900,
+     "log": [
+      [
+       1100,
+       1
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1300,
+       1
+      ],
+      [
+       1400,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 4,
+      "juste": 3,
+      "faux": 1,
+      "serie": 2,
+      "boite": 2,
+      "prochain": 259201400,
+      "dernier": 1400
+     }
+    },
+    "学生": {
+     "id": "学生",
+     "jp": "{学生|がくせい}",
+     "kana": "がくせい",
+     "fr": "étudiant",
+     "app": [
+      "grammaire"
+     ],
+     "src": "n5-01",
+     "at": 2000,
+     "log": [
+      [
+       2100,
+       1
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 2,
+      "juste": 1,
+      "faux": 1,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 2200,
+      "dernier": 2200
+     }
+    },
+    "傘": {
+     "id": "傘",
+     "jp": "{傘|かさ}",
+     "kana": "かさ",
+     "fr": "parapluie",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-12",
+     "at": 500,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    },
+    "猫": {
+     "id": "猫",
+     "jp": "{猫|ねこ}",
+     "kana": "ねこ",
+     "fr": "chat",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-20",
+     "at": 1600,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    }
+   },
+   "supprimes": {
+    "犬": 1500,
+    "傘": 400,
+    "猫": 1500
+   }
+  },
+  "tel+pc": {
+   "v": 1,
+   "items": {
+    "日本": {
+     "id": "日本",
+     "jp": "{日本|にほん}",
+     "kana": "にほん",
+     "fr": "Japon",
+     "app": [
+      "vocabulaire",
+      "kanji"
+     ],
+     "src": "v5-01",
+     "at": 900,
+     "log": [
+      [
+       1100,
+       1
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1300,
+       1
+      ],
+      [
+       1400,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 4,
+      "juste": 3,
+      "faux": 1,
+      "serie": 2,
+      "boite": 2,
+      "prochain": 259201400,
+      "dernier": 1400
+     }
+    },
+    "学生": {
+     "id": "学生",
+     "jp": "{学生|がくせい}",
+     "kana": "がくせい",
+     "fr": "étudiant",
+     "app": [
+      "grammaire"
+     ],
+     "src": "n5-01",
+     "at": 2000,
+     "log": [
+      [
+       2100,
+       1
+      ],
+      [
+       2200,
+       0
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 2,
+      "juste": 1,
+      "faux": 1,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 2200,
+      "dernier": 2200
+     }
+    },
+    "猫": {
+     "id": "猫",
+     "jp": "{猫|ねこ}",
+     "kana": "ねこ",
+     "fr": "chat",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-20",
+     "at": 1600,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    },
+    "傘": {
+     "id": "傘",
+     "jp": "{傘|かさ}",
+     "kana": "かさ",
+     "fr": "parapluie",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-12",
+     "at": 500,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    }
+   },
+   "supprimes": {
+    "傘": 400,
+    "猫": 1500,
+    "犬": 1500
+   }
+  },
+  "pc+rien": {
+   "v": 1,
+   "items": {
+    "日本": {
+     "id": "日本",
+     "jp": "{日本|にほん}",
+     "kana": "にほん",
+     "fr": "Japon",
+     "app": [
+      "kanji"
+     ],
+     "src": "k5-01-日本-lecture",
+     "at": 1000,
+     "log": [
+      [
+       1100,
+       1
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1300,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 3,
+      "juste": 2,
+      "faux": 1,
+      "serie": 1,
+      "boite": 1,
+      "prochain": 86401300,
+      "dernier": 1300
+     }
+    },
+    "学生": {
+     "id": "学生",
+     "jp": "{学生|がくせい}",
+     "kana": "がくせい",
+     "fr": "",
+     "app": [
+      "grammaire"
+     ],
+     "src": "n5-01",
+     "at": 2000,
+     "log": [
+      [
+       2100,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 1,
+      "juste": 1,
+      "faux": 0,
+      "serie": 1,
+      "boite": 1,
+      "prochain": 86402100,
+      "dernier": 2100
+     }
+    },
+    "傘": {
+     "id": "傘",
+     "jp": "{傘|かさ}",
+     "kana": "かさ",
+     "fr": "parapluie",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-12",
+     "at": 500,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    }
+   },
+   "supprimes": {
+    "犬": 1500
+   }
+  },
+  "pc+pc": {
+   "v": 1,
+   "items": {
+    "日本": {
+     "id": "日本",
+     "jp": "{日本|にほん}",
+     "kana": "にほん",
+     "fr": "Japon",
+     "app": [
+      "kanji"
+     ],
+     "src": "k5-01-日本-lecture",
+     "at": 1000,
+     "log": [
+      [
+       1100,
+       1
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1300,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 3,
+      "juste": 2,
+      "faux": 1,
+      "serie": 1,
+      "boite": 1,
+      "prochain": 86401300,
+      "dernier": 1300
+     }
+    },
+    "学生": {
+     "id": "学生",
+     "jp": "{学生|がくせい}",
+     "kana": "がくせい",
+     "fr": "",
+     "app": [
+      "grammaire"
+     ],
+     "src": "n5-01",
+     "at": 2000,
+     "log": [
+      [
+       2100,
+       1
+      ]
+     ],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 1,
+      "juste": 1,
+      "faux": 0,
+      "serie": 1,
+      "boite": 1,
+      "prochain": 86402100,
+      "dernier": 2100
+     }
+    },
+    "傘": {
+     "id": "傘",
+     "jp": "{傘|かさ}",
+     "kana": "かさ",
+     "fr": "parapluie",
+     "app": [
+      "vocabulaire"
+     ],
+     "src": "v5-12",
+     "at": 500,
+     "log": [],
+     "base": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0
+     },
+     "stats": {
+      "vu": 0,
+      "juste": 0,
+      "faux": 0,
+      "serie": 0,
+      "boite": 0,
+      "prochain": 0,
+      "dernier": 0
+     }
+    }
+   },
+   "supprimes": {
+    "犬": 1500
+   }
+  }
+ },
+ "anki": {
+  "pc+tel": "#separator:semicolon\n#html:false\n#tags column:3\n傘;かさ — parapluie;vocabulaire\n日本;にほん — Japon;kanji vocabulaire\n猫;ねこ — chat;vocabulaire\n学生;がくせい — étudiant;grammaire\n"
+ },
+ "texte": {
+  "pc+tel": "傘 — かさ — parapluie\n日本 — にほん — Japon\n猫 — ねこ — chat\n学生 — がくせい — étudiant"
+ }
+}
