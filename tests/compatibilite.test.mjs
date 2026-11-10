@@ -55,9 +55,9 @@ test('progression : fusion → champs inconnus gardés, quel que soit le côté'
 });
 
 test('progression : champ inconnu des deux côtés → celui du Gist (b) l\'emporte', () => {
-  const local = { ...clone(PROG.pc), etoiles: { a: 1 } };
-  const gist = { ...clone(PROG.tel), etoiles: { b: 2 } };
-  assert.deepEqual(S.merge(local, gist).etoiles, { b: 2 });
+  const local = { ...clone(PROG.pc), cartes: { a: 1 } };
+  const gist = { ...clone(PROG.tel), cartes: { b: 2 } };
+  assert.deepEqual(S.merge(local, gist).cartes, { b: 2 });
 });
 
 test('progression : données actuelles (sans champ inconnu) → aucun champ ajouté', () => {

@@ -151,6 +151,10 @@ if (!SANS_TESTS) {
   const res = await Promise.all(plan.map(async (p, i) => {
     const v = await run('node', ['tools/verifier.mjs'], p.repo, {});
     const t = await run('node', ['tools/test-parcours.mjs'], p.repo, { PORT: String(8850 + i), ...(RAPIDE ? { ETAPES: '10' } : {}) });
+    // Fonctions de l'interface (défilement, Leçon suivante, 📌, ⭐, FR, débordements à 412 et 360 px).
+    const f = await run('node', ['tests/fonctions.mjs', p.appli], CENTRAL, { DEPOTS });
+    t.code = t.code || f.code;
+    t.out += `\n${f.out}`;
     return { ...p, v, t };
   }));
   let ok = true;
