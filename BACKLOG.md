@@ -1,0 +1,53 @@
+# Backlog
+
+Statuts : **fait** · **en cours** · **à valider** (plan proposé, attend l'accord) · **à préciser** (questions posées) · **proposé** (demande d'une instance, pas encore acceptée).
+Applis : G = grammaire, V = vocabulaire, K = kanji, C = central.
+
+## Phases
+
+| # | Demande | Applis | Type | Statut |
+| --- | --- | --- | --- | --- |
+| P0 | État des lieux | G V K | — | fait (2026-11-10) |
+| P1 | Détacher les applis de la grammaire : `tools/maj-moteur.sh` supprimé, `MOTEUR.md` et `README.md` à jour, `tools/test-parcours.mjs` dans les trois applis. Aucun changement de `js/`, `css/`, `sw.js`, `index.html`, `data/` | G V K | code | fait (2026-11-10) |
+| P2 | Relier les applis à nihongo-central : noyau + code propre à chaque appli + outil de déploiement + tests ; lecture tolérante aux champs inconnus ; découpage de `js/app.js` | G V K C | code | à valider |
+
+## Demandes de l'utilisateur (après la phase 2)
+
+| # | Demande | Applis | Type | Statut | Questions |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Traduire 5 à 10 phrases par jour (mots de Ma liste, leçons ⭐ ; une leçon ne revient pas le même jour sauf si ratée), avec une IA, sans clé dans le code | C + G V K | code | à préciser | Sens (FR → JP ou JP → FR) ? Saisie au clavier japonais ? « Forcer » = rappel ou blocage ? Pays (offres gratuites) ? Comparatif des options à faire (tâche Claude programmée / API gratuite avec ta clé / mélange) |
+| 2 | Ma liste : vérifier dans les 3 applis ; 📌 pour un mot (≠ ⭐ leçon) | G V K | code | à préciser | Inclure les correctifs K-A2, K-A3, V-2 ? 📌 grisé = pas dans la liste ? |
+| 3 | ⭐ sur une leçon (depuis la leçon ou un exercice raté), affichée, enlevée par moi seul | G V (K ?) | code | à préciser | Et le kanji ? Exercice de test lié à plusieurs leçons : laquelle ? Bouton « Réviser mes leçons ⭐ » ? |
+| 4 | Liste des kanji vus, du plus récent au plus ancien, ouverte par une bulle | K | code + contenu | à préciser | « Vus » = leçon validée ? Bulle partagée avec « Mes kanji à revoir » (onglets) ? Champ `kanji` structuré par leçon à fournir par l'instance kanji |
+| 5 | Révision du niveau en cours : kanji déjà validés du niveau le plus récent, 50 questions max | K | code | à préciser | Type de question ? Lesquels au-delà de 50 ? Compte dans les révisions ? |
+| 6 | Cacher la traduction française dans le cours (bouton comme 漢) | G V K ? | code | à préciser | Quels textes (exemples seulement, ou colonne « Sens ») ? Les 3 applis ? |
+| 7 | Bouton « Leçon suivante » sur une leçon déjà faite | G V K | code | à préciser | Si l'étape suivante est un test ? Aussi sur l'écran de résultat ? |
+| 8 | Export Anki du niveau en cours jusqu'à ma leçon | K (V ?) | code | à préciser | Leçon validée ou en cours ? Verso ? Emplacement du bouton ? Vocabulaire aussi ? |
+| 9 | Défilement : leçon ouverte en haut ; retour à l'accueil à l'endroit cliqué | G V K | code | à préciser | Aussi avec le bouton retour du téléphone ? |
+
+Ordre proposé : 9, 7, 2, 3, 6, puis 4, 5, 8, puis 1.
+
+## Demandes des instances (à confirmer par l'utilisateur)
+
+| # | Demande | Applis | Type | Statut |
+| --- | --- | --- | --- | --- |
+| K-A1 | `maj-moteur.sh` s'écrase lui-même | K | code | fait (script supprimé en P1) |
+| K-A2 | ☆ : utiliser le champ `star` de l'exercice (`null` = pas de ☆) | K (G V) | code | proposé (lié à 2) |
+| K-A3 | Ma liste : lecture affichée deux fois avec les furigana | G V K | code | proposé (lié à 2) |
+| K-B1 | Révisions par carte (`card`), `intervals`, carte fragile, `slowMs`, « Révisions du jour », `dailyReviewMax`, `reviewGate` | K (G V) | code | proposé — change le format de la progression : le plus risqué |
+| K-B2 | Journal des réponses + page `#/stats` | K (G V) | code | proposé |
+| K-B3 | `recallScope: 'level'` (rappels du niveau en cours) | K | code | proposé |
+| K-B4 | Exercice `input` (saisie au clavier japonais) | K | code + contenu | proposé |
+| K-B5 | Grille de 20 choix | K | code + contenu | proposé |
+| K-B6 | Exercice `draw` (tracer le kanji, auto-évaluation) | K | code + contenu | proposé |
+| K-B7 | `fullExam` (examen de fin de niveau complet) | K | code + contenu | proposé |
+| V-1 | Tableau `words` sur téléphone : mots en kana coupés (`white-space: nowrap`, lecture non répétée si déjà en kana) | V | code | proposé |
+| V-2 | ☆ depuis une phrase à trous : prendre lecture et sens dans `words` / `vocab` | V (G K) | code | proposé (lié à 2) |
+| V-3 | La pastille de la bulle recouvre un peu les gros boutons du bas et les messages | V | code | proposé |
+
+## Actions de l'utilisateur
+
+| Action | Statut |
+| --- | --- |
+| Vocabulaire : mettre `main` comme branche par défaut sur GitHub, puis supprimer `ccr-e2a604b3-9okw8y` | à faire |
+| Autoriser `sapeuri2.github.io` dans l'environnement Claude (vérifier les sites en ligne) | fait (2026-11-10) |
