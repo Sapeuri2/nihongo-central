@@ -95,6 +95,8 @@ Ces noms doivent rester stables (ou être changés en même temps dans `memo.js`
 | `nihongo-ma-liste-v1`, `nihongo-ma-liste-gist` | Ma liste, **commune aux trois applis** | toutes |
 
 Préfixe réservé pour un futur site central : `nc-`.
+Dans la progression (`state.js`) : `etoiles: { [leçon]: { on, t } }` (⭐, fusion : décision la plus récente, retraits datés)
+et `settings.traduction` (bouton FR). Champs absents chez qui ne s'en est jamais servi.
 
 ### Gists (« secrets » : non listés, mais lisibles par qui connaît l'adresse)
 
@@ -138,6 +140,8 @@ Dans nihongo-central :
 - `node tests/instantanes.mjs <appli> <dossier central> <sortie.json>` : scénario fixe dans Chromium (heure et hasard
   figés) ; HTML de chaque écran + localStorage final. Deux versions du code qui se comportent pareil donnent le même
   fichier : à lancer avant et après tout changement censé être invisible (`git worktree add` pour l'ancienne version).
+- `node tests/fonctions.mjs <appli>` : fonctions de l'interface dans Chromium (défilement, Leçon suivante, 📌, ⭐, FR,
+  débordements à 412 et 360 px) ; lancé aussi par l'outil de déploiement.
 - Contrôle des noms indéfinis : ESLint (`no-undef`, `no-unused-vars`) sur `noyau/js` et `applis/*/js` (hors dépôt).
 
 Dans chaque appli : `node tools/verifier.mjs` et `node tools/test-parcours.mjs` (option `ETAPES=n`), format téléphone.
