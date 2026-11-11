@@ -1,13 +1,16 @@
 // Ce qui ne doit JAMAIS changer : la progression de l'utilisateur y est rattachée.
 // Utilisé par les tests (tests/) et par l'outil de déploiement (tools/deployer.mjs).
 
-export const APPLIS = ['grammaire', 'vocabulaire', 'kanji'];
+export const APPLIS = ['grammaire', 'vocabulaire', 'kanji', 'exo'];
+// Les applis de cours (le Challenger « exo » n'a pas de cours à lui).
+export const COURS = ['grammaire', 'vocabulaire', 'kanji'];
 
 // Valeurs de js/config.js de chaque appli.
 export const CLES_APPLI = {
   grammaire: { storageKey: 'ng-state-v1', syncKey: 'ng-sync', gistFile: 'nihongo-grammaire-progression.json', appId: 'grammaire' },
   vocabulaire: { storageKey: 'nv-state-v1', syncKey: 'nv-sync', gistFile: 'nihongo-vocabulaire-progression.json', appId: 'vocabulaire' },
   kanji: { storageKey: 'nk-state-v1', syncKey: 'nk-sync', gistFile: 'nihongo-kanji-progression.json', appId: 'kanji' },
+  exo: { storageKey: 'nx-state-v1', syncKey: 'nx-sync', gistFile: 'nihongo-exo-progression.json', appId: 'exo' },
 };
 
 // Textes qui doivent rester présents (à l'identique) dans le code JS du noyau : clés communes,

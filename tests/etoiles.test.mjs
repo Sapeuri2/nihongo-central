@@ -47,3 +47,10 @@ test('fusion : une remise à zéro efface les étoiles plus anciennes', () => {
 test('sans étoile nulle part : pas de champ etoiles ajouté (rien ne change pour les données actuelles)', () => {
   assert.ok(!('etoiles' in S.merge(clone(PROG.pc), clone(PROG.tel))));
 });
+
+test('champ propre à une appli : sa règle de fusion est utilisée, les autres applis ne changent pas', () => {
+  S.fusionChamp('banque', (x = {}, y = {}) => ({ ...x, ...y }));
+  const m = S.merge({ ...clone(PROG.pc), banque: { a: 1 } }, { ...clone(PROG.tel), banque: { b: 2 } });
+  assert.deepEqual(m.banque, { a: 1, b: 2 });
+  assert.ok(!('banque' in S.merge(clone(PROG.pc), clone(PROG.tel))), 'pas de champ ajouté quand aucun côté ne l\'a');
+});

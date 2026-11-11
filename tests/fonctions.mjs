@@ -153,6 +153,13 @@ try {
   await clic(p, '.lesson-head .etoile');
   ok(!(await p.$('.lesson-head .etoile.on')) && (await stockage(p)).etoiles[L2.id].on === false, 'étoile : enlevée (après confirmation), retrait gardé');
 
+  // Lien venu d'une autre appli (Challenger) : #/lecon/<id>/etoiler étoile puis ouvre la leçon.
+  await p.evaluate(id => { location.hash = `#/lecon/${id}/etoiler`; }, L1.id);
+  await p.waitForFunction(id => location.hash === `#/lecon/${id}`, L1.id);
+  await p.waitForSelector('.lesson-head .etoile.on');
+  ok((await stockage(p)).etoiles?.[L1.id]?.on === true, 'lien /etoiler : la leçon doit être étoilée');
+  await clic(p, '.lesson-head .etoile');
+
   // Après une erreur : notions étoilables.
   await aller(p, '#/', '.hero');
   await clic(p, '.hero [data-act="review"]');

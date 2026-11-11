@@ -78,10 +78,18 @@ function fichiers(dir) {
 }
 
 // Fichiers gérés pour une appli : noyau + code propre (le code propre gagne s'il a le même chemin).
+// Réglages de déploiement propres à une appli (applis/<appli>/deploiement.json, facultatif) :
+// { "exclure": [fichiers du noyau à ne pas déployer], "tests": "cours" (défaut) | "exo" }.
+function reglages(appli) {
+  const p = join(CENTRAL, 'applis', appli, 'deploiement.json');
+  return { exclure: [], tests: 'cours', ...(existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {}) };
+}
+
 function geres(appli) {
   const m = new Map();
-  for (const f of fichiers(join(CENTRAL, 'noyau'))) m.set(f, join(CENTRAL, 'noyau', f));
-  for (const f of fichiers(join(CENTRAL, 'applis', appli))) m.set(f, join(CENTRAL, 'applis', appli, f));
+  const { exclure } = reglages(appli);
+  for (const f of fichiers(join(CENTRAL, 'noyau'))) if (!exclure.includes(f)) m.set(f, join(CENTRAL, 'noyau', f));
+  for (const f of fichiers(join(CENTRAL, 'applis', appli))) if (f !== 'deploiement.json') m.set(f, join(CENTRAL, 'applis', appli, f));
   for (const f of m.keys()) if (INTOUCHABLES.some(r => r.test(f))) stop(`${f} : chemin réservé au contenu, le noyau ne doit pas l'écrire.`);
   return m;
 }
@@ -149,6 +157,11 @@ function run(cmd, a, cwd, env) {
 if (!SANS_TESTS) {
   console.log(`\nTests des applis (${RAPIDE ? 'courts : ETAPES=10' : 'parcours complets'})…`);
   const res = await Promise.all(plan.map(async (p, i) => {
+    if (reglages(p.appli).tests === 'exo') {
+      // Le Challenger n'a pas de cours : son test navigateur monte les 4 applis et simule l'IA.
+      const t = await run('node', ['tests/exo.mjs'], CENTRAL, { DEPOTS, ...(RAPIDE ? { RAPIDE: '1' } : {}) });
+      return { ...p, v: { code: 0, out: '(pas de contenu à vérifier)' }, t };
+    }
     const v = await run('node', ['tools/verifier.mjs'], p.repo, {});
     const t = await run('node', ['tools/test-parcours.mjs'], p.repo, { PORT: String(8850 + i), ...(RAPIDE ? { ETAPES: '10' } : {}) });
     // Fonctions de l'interface (défilement, Leçon suivante, 📌, ⭐, FR, débordements à 412 et 360 px).

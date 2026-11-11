@@ -13,7 +13,8 @@ et installables sur le téléphone.
 | Grammaire | `Sapeuri2/nihongo-grammaire` | https://sapeuri2.github.io/nihongo-grammaire/ | rouge `#b23a48` |
 | Vocabulaire | `Sapeuri2/nihongo-vocabulaire` | https://sapeuri2.github.io/nihongo-vocabulaire/ | bleu `#2a5fa8` |
 | Kanji | `Sapeuri2/nihongo-kanji` | https://sapeuri2.github.io/nihongo-kanji/ | vert `#2e7d5b` |
-| Central | `Sapeuri2/nihongo-central` | (pas de site pour l'instance) | — |
+| Challenger | `Sapeuri2/nihongo-exo` | https://sapeuri2.github.io/nihongo-exo/ | violet `#6b3fb5` |
+| Central | `Sapeuri2/nihongo-central` | (pas de site) | — |
 
 **Les trois sites ont la même origine `sapeuri2.github.io`** : ils partagent le même `localStorage`
 (et le même espace de caches). Chaque appli a donc des clés à elle, sauf « Ma liste », volontairement commune.
@@ -164,3 +165,23 @@ nihongo-central/
   tests/            tests du noyau + scénario de non-régression
   tools/            deployer.mjs, proteges.mjs
 ```
+
+## Le Challenger (`nihongo-exo`)
+
+Appli sans cours à elle, gérée entièrement par l'agent central (pas d'instance de contenu). Code : `applis/exo/`
+(`deploiement.json` exclut les modules du cours ; tests : `tests/exo.test.mjs`, `tests/exo.mjs`).
+
+- **Lit** (jamais n'écrit) le contenu des 3 applis (`../nihongo-<appli>/data/…`, même origine) et leur progression
+  (`ng-`/`nv-`/`nk-state-v1`), plus Ma liste (commune, où il peut épingler un mot). Étoiler une leçon passe par un lien
+  vers son appli (`#/lecon/<id>/etoiler`) : c'est l'appli elle-même qui écrit.
+- **Séance** : cibles choisies sur place (⭐, 📌, niveau en cours le plus faible, nouveautés = prochaines leçons de kanji
+  et de vocabulaire du niveau + mots JLPT au choix de l'IA) → un appel Gemini (stratégie + questions, JSON avec schéma)
+  pendant que l'utilisateur commence par les questions à revoir → réponses vérifiées sur place (saisie : normalisation
+  kana ; réponse libre différente = « à vérifier ») → un appel de bilan avec seulement les erreurs → carnet réécrit.
+- **Données** : progression `nx-state-v1` (items = Leitner des questions, + `banque`, `carnet`, `bilans`, fusionnés par
+  `fusionChamp`), série `nx-state-v1:seance`, Gist `nihongo-exo-progression.json`. Clé IA : `nx-ia` (sur l'appareil
+  seulement, jamais synchronisée).
+- **Sans IA** (pas de clé, quota, hors ligne) : exercices existants des 3 applis, bilan avec leurs explications.
+- `exo-ia.js` : seul fichier qui parle à Gemini (`generativelanguage.googleapis.com/v1beta`, en-tête `x-goog-api-key`,
+  `generationConfig.responseJsonSchema`, modèle Flash choisi via `models` list). Pour passer à Claude : y ajouter un
+  fournisseur.

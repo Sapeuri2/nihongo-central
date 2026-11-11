@@ -17,7 +17,7 @@ Applis : G = grammaire, V = vocabulaire, K = kanji, C = central.
 
 | # | Demande | Applis | Type | Statut | Questions |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Traduire 5 à 10 phrases par jour (mots de Ma liste, leçons ⭐ ; une leçon ne revient pas le même jour sauf si ratée), avec une IA, sans clé dans le code | C + G V K | code | à préciser | Sens (FR → JP ou JP → FR) ? Saisie au clavier japonais ? « Forcer » = rappel ou blocage ? Pays (offres gratuites) ? Comparatif des options à faire (tâche Claude programmée / API gratuite avec ta clé / mélange) |
+| 1 | Traduire / être défié chaque jour avec une IA → devenu **le Challenger** (`nihongo-exo`, violet) : séances de 30 questions écrites par Gemini (clé de l'utilisateur, gratuite), ⭐ et 📌 en priorité, niveau en cours, 20 % de nouveautés JLPT, 1/3 de réponses tapées, bilan des erreurs à la fin, carnet, proposition d'étoiler, reprise après interruption, mode sans IA | C (+ lecture G V K) | code | fait (2026-11-11) | Passer à Claude plus tard si besoin (fournisseur interchangeable) |
 | 2 | Ma liste : vérifier dans les 3 applis ; 📌 pour un mot (≠ ⭐ leçon) | G V K | code | fait (2026-11-10, avec K-A2, K-A3, V-2) | Inclure les correctifs K-A2, K-A3, V-2 ? 📌 grisé = pas dans la liste ? |
 | 3 | ⭐ sur une leçon (depuis la leçon ou un exercice raté), affichée, enlevée par moi seul | G V (K ?) | code | fait (2026-11-10, aussi au kanji) | Et le kanji ? Exercice de test lié à plusieurs leçons : laquelle ? Bouton « Réviser mes leçons ⭐ » ? |
 | 4 | Liste des kanji vus, du plus récent au plus ancien, ouverte par une bulle | K | code + contenu | à préciser | « Vus » = leçon validée ? Bulle partagée avec « Mes kanji à revoir » (onglets) ? Champ `kanji` structuré par leçon à fournir par l'instance kanji |
@@ -53,3 +53,5 @@ Ordre : 9, 7, 2, 3, 6 (faits), puis 4, 5, 8, puis 1.
 | --- | --- |
 | Vocabulaire : mettre `main` comme branche par défaut sur GitHub, puis supprimer `ccr-e2a604b3-9okw8y` | à faire |
 | Autoriser `sapeuri2.github.io` dans l'environnement Claude (vérifier les sites en ligne) | fait (2026-11-10) |
+| Créer le dépôt `nihongo-exo` (public) et activer GitHub Pages sur `main` | fait (2026-11-11) |
+| Créer une clé Gemini gratuite (aistudio.google.com) et la coller dans les réglages du Challenger, sur chaque appareil | à faire |
