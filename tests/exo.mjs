@@ -199,6 +199,8 @@ try {
   ok(envoye.generationConfig.responseMimeType === 'application/json' && envoye.generationConfig.responseJsonSchema, 'réponse JSON demandée avec schéma');
   ok(msg.includes(`G:${ETOILEE}`) && msg.includes('mot:日本'), 'cibles : la leçon étoilée et le mot de Ma liste sont envoyés');
   ok(msg.length < 9000, `message de séance compact (${msg.length} caractères)`);
+  ok(msg.includes('Langue des consignes : français'), 'première séance (réussite inconnue) : consignes en français');
+  ok(envoye.systemInstruction.parts[0].text.includes('Reconnaître un kanji n\'est pas savoir le lire'), 'consignes de l’IA : sens et lecture distingués');
   ok((await p.textContent('.strategie')).includes('leçon étoilée'), 'stratégie de l’IA affichée');
   let s = await seanceStockee(p);
   ok(Object.keys(s.questions).length === s.quotas.epingle + s.quotas.niveau + s.quotas.nouveau, 'les questions invalides de l’IA sont jetées');

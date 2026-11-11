@@ -64,3 +64,13 @@ test('banque limitée : on retire d\'abord le plus maîtrisé, puis le plus anci
   const items = { a: { box: 5 }, b: { box: 0 }, c: { box: 0 } };
   assert.deepEqual(Object.keys(O.elaguerBanque(banque, items, 2)).sort(), ['b', 'c']);
 });
+
+test('consigne qui donne la réponse : question écartée', () => {
+  const base = { type: 'choix', cible: 'K:k4-05', jp: '公園の＿に魚がいます。', choix: ['川', '地', '他', '池'], bonne: 3, explication: 'x' };
+  assert.ok(O.validerQuestion({ ...base, consigne: 'Quel kanji signifie « étang » ?' }));
+  assert.equal(O.validerQuestion({ ...base, consigne: 'Quel kanji signifie « étang » (いけ) ?' }), null, 'lecture entre parenthèses');
+  assert.equal(O.validerQuestion({ ...base, consigne: 'Choisis 池.' }), null, 'réponse dans la consigne');
+  const saisie = { type: 'saisie', jp: '午後＿に会いましょう。', reponses: ['さんじはん'], script: 'kana', explication: '' };
+  assert.ok(O.validerQuestion({ ...saisie, consigne: '＿に入るものは？（ひらがな）' }));
+  assert.equal(O.validerQuestion({ ...saisie, consigne: 'Écris さんじはん.' }), null);
+});
