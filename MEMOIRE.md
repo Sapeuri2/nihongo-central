@@ -120,7 +120,7 @@ Docs voisines : `ARCHITECTURE.md` (technique détaillée), `BACKLOG.md` (demande
 Décisions : appli à part, **violette**, nom « Challenger », titre 挑戦 ; **IA intervient beaucoup** (stratégie, questions,
 adaptation, explication des erreurs) ; **Gemini gratuit** (pas d'argent ; Claude API impossible : l'abonnement à 22 $ ne
 donne pas de clé, l'API se paie à part sur la Console) ; il a créé sa clé et choisi **Gemini 3.8 Flash** (bon choix) ;
-**consomme seulement quand il travaille** (pas de tâche quotidienne) ; **30 questions** ; mélange saisie/fermées
+**consomme seulement quand il travaille** (pas de tâche quotidienne) ; **30 questions** (35 depuis le 2026-11-12) ; mélange saisie/fermées
 (~1/3 tapées) ; **20 % de nouveautés** (kanji/mots courants du JLPT du niveau, pas encore vus, et questions façon JLPT) ;
 accent sur ⭐ leçons et 📌 mots, mais le niveau en cours revient aussi ; il retient les ratés et **explique à la fin** ;
 **propose d'étoiler** ; séance interrompue **reprise plus tard** ; mode sans IA ; il pensait à Vercel → resté sur GitHub
@@ -145,7 +145,13 @@ réussite des 3 dernières séances ≥ 75 %**, français pour nouveautés et co
 Observé dans ses captures (thème sombre) : question d'ordre 大きな門の前で友だちに ; 森 (forêt) avec indice « trois arbres »
 (corrigé) ; 池 avec « étang (いけ) » (corrigé, il avait aimé la question) ; さんじはん tapé.
 
-**Prochaine étape annoncée par l'utilisateur : « on doit voir un truc sur le module challenge »** (sujet pas encore donné).
+Réglages du 2026-11-12 (« la grammaire est un peu trop facile » ; « augmente à 35, à toi de voir la répartition, le
+Challenger est là pour challenger ») : **35 questions** ; **part fixe de grammaire** (`partGrammaire 0.5` des questions
+écrites hors nouveautés : ~10 sur 35, ⭐ de grammaire d'abord puis leçons faites les plus faibles) ; grammaire à
+**produire** (forme à taper avec le mot entre 【 】, traduction FR → JP, ordre de 5-7 morceaux, pièges proches, deux points
+dans une phrase) ; `partSaisie 0.4` ; nouveautés de grammaire N4 automatiques **quand toute la grammaire est faite** (il
+n'a pas dit s'il avait fini le N5) ; accueil : ⭐ comptées par appli (contrôle que ses étoiles sont lues).
+Répartition type (35, reprises dispo) : 9 reprises, 7 nouveautés, 10 grammaire, 5 épinglées, 4 niveau ; 10 à taper.
 
 ## 8. Outils et commandes
 

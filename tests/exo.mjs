@@ -198,12 +198,15 @@ try {
   const msg = envoye.contents[0].parts[0].text;
   ok(envoye.generationConfig.responseMimeType === 'application/json' && envoye.generationConfig.responseJsonSchema, 'réponse JSON demandée avec schéma');
   ok(msg.includes(`G:${ETOILEE}`) && msg.includes('mot:日本'), 'cibles : la leçon étoilée et le mot de Ma liste sont envoyés');
+  if (process.env.VOIR) console.log(msg);
+  const partG = msg.split('Cibles grammaire (')[1]?.split('Cibles épinglées')[0] || '';
+  ok(partG.includes(`G:${ETOILEE}`) && partG.includes('⭐') && /\d+ sur la GRAMMAIRE/.test(msg), 'grammaire : part fixe demandée, leçon étoilée en tête des cibles de grammaire');
   ok(msg.length < 9000, `message de séance compact (${msg.length} caractères)`);
   ok(msg.includes('Langue des consignes : français'), 'première séance (réussite inconnue) : consignes en français');
   ok(envoye.systemInstruction.parts[0].text.includes('Reconnaître un kanji n\'est pas savoir le lire'), 'consignes de l’IA : sens et lecture distingués');
   ok((await p.textContent('.strategie')).includes('leçon étoilée'), 'stratégie de l’IA affichée');
   let s = await seanceStockee(p);
-  ok(Object.keys(s.questions).length === s.quotas.epingle + s.quotas.niveau + s.quotas.nouveau, 'les questions invalides de l’IA sont jetées');
+  ok(Object.keys(s.questions).length === s.quotas.grammaire + s.quotas.epingle + s.quotas.niveau + s.quotas.nouveau, 'les questions invalides de l’IA sont jetées');
   const premieres = [];
   let k = 0;
   const vus = new Set();

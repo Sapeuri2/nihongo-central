@@ -32,13 +32,14 @@ test('questions de l\'IA : les bonnes passent, les mauvaises sont jetées', () =
   assert.equal(O.validerQuestion({ type: 'dessin', consigne: 'x' }), null);
 });
 
-test('répartition d\'une séance de 30 questions', () => {
-  const q = O.quotas(30, { reprise: 0.25, nouveau: 0.2, saisie: 0.33 }, 100);
-  assert.deepEqual([q.reprise, q.nouveau], [8, 6]);
-  assert.equal(q.reprise + q.nouveau + q.epingle + q.niveau, 30);
-  const sans = O.quotas(30, { reprise: 0.25, nouveau: 0.2, saisie: 0.33 }, 0);
+test('répartition d\'une séance de 35 questions', () => {
+  const parts = { reprise: 0.25, nouveau: 0.2, grammaire: 0.5, saisie: 0.4 };
+  const q = O.quotas(35, parts, 100);
+  assert.deepEqual([q.reprise, q.nouveau, q.grammaire, q.epingle, q.niveau, q.saisie], [9, 7, 10, 5, 4, 10]);
+  const sans = O.quotas(35, parts, 0);
   assert.equal(sans.reprise, 0);
-  assert.equal(sans.nouveau + sans.epingle + sans.niveau, 30);
+  assert.equal(sans.nouveau + sans.grammaire + sans.epingle + sans.niveau, 35);
+  assert.equal(O.quotas(30, { reprise: 0.25, nouveau: 0.2, saisie: 0.33 }, 100).grammaire, 0); // sans part de grammaire
 });
 
 test('reprises : ce qui est à revoir, le plus fragile d\'abord', () => {
