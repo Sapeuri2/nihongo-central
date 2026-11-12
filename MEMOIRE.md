@@ -1,0 +1,183 @@
+# MÉMOIRE de l'agent central — tout ce qu'il faut savoir pour continuer
+
+Écrit le 2026-11-12 à la demande de l'utilisateur, avant compactage de la conversation : **rien ne doit être perdu**.
+À lire en entier au début de chaque session (CLAUDE.md y renvoie). Compléter ce fichier à chaque décision importante.
+Docs voisines : `ARCHITECTURE.md` (technique détaillée), `BACKLOG.md` (demandes et statuts), `noyau/MOTEUR.md` (doc pour les instances).
+
+---
+
+## 1. L'utilisateur
+
+- Francophone, apprend le japonais **seul**, pour le JLPT : N5 fini côté kanji, N4 en cours (kanji : leçon 32 = `k4-02`
+  terminée début novembre 2026 ; grammaire : bloc 2 leçon 10 fin octobre ; vocabulaire : inconnu).
+- Méthode : **répéter jusqu'à ce que ça reste**. Crainte : « sur le moment je valide tout, mais si ça ne revient pas j'oublie ».
+- Écrit vite, avec beaucoup de fautes de frappe : **comprendre l'intention, ne jamais le corriger**. Répondre **en français**,
+  simple, direct, phrases courtes, pas de jargon. Il mélange souvent plusieurs idées dans un message.
+- Utilise PC (maison) et téléphone (au sport) → progression synchronisée.
+- **Pas d'argent pour une IA payante** : Gemini gratuit (sa clé). Rien de payant sans son accord explicite.
+- Il veut être **mis en difficulté** pour retenir (« speed run en comprenant »). Il a aimé : la question いけ (kanji 池 à
+  trouver), le passage de « traduire 三時半 » à « trouver さんじはん soi-même ». Remarque clé : **reconnaître un kanji ≠ savoir
+  le lire** (森 : sens connu, lecture oubliée) — c'est là qu'il attend la difficulté.
+- Il a dit « le récap (bilan) est un peu trop long » mais ensuite **« ne touche pas au bilan »** → ne pas le modifier.
+- Il veut que chaque changement terminé soit **poussé** (GitHub Pages publie tout seul).
+- Il transmet lui-même les messages entre instances (copier-coller) et me renvoie leurs réponses.
+- Il m'a laissé décider (« fais ce que tu juges le plus optimal ») pour l'organisation de la phase 2.
+
+## 2. Mon rôle (agent central) et les règles fixes
+
+- **Je suis le seul à modifier le CODE** (moteur commun + code de chaque appli). Chaque appli de cours a sa propre instance
+  Claude qui ne gère que son **contenu** (leçons, exercices, mots, kanji, ses scripts de contenu, `PROGRAMME.md`).
+  Le Challenger n'a **pas** d'instance : je le gère entièrement (pas de contenu fixe).
+- Instruction sans appli précisée → **demander** : grammaire, vocabulaire, kanji, plusieurs, toutes ?
+- Découper ses messages en demandes **numérotées** : appli(s), code ou contenu, question si ambiguïté.
+- **Façon de travailler** : plan court → **son accord** → code → tests → push → **messages pour les instances**.
+- Après **chaque** modification : un message prêt à coller **par instance concernée**, en 4 parties :
+  1. ce qui a changé ; 2. ce qu'elle doit faire (git pull, nouveaux champs/formats, réglages) ;
+  3. comment utiliser la nouveauté dans son contenu ; 4. ce qu'elle ne doit pas toucher.
+- Tenir à jour `BACKLOG.md` (demandes, statut, applis) et `ARCHITECTURE.md`, et ce fichier.
+- **Contraintes qui ne changent pas** : sites statiques gratuits sur GitHub Pages (branche `main`), en français, PC et
+  téléphone, hors ligne, progression synchronisée par Gists GitHub privés (« secrets »).
+- **NE JAMAIS CASSER SA PROGRESSION** : clés localStorage, noms de fichiers Gist, identifiants de leçons/exercices inchangés ;
+  tout changement de format se fusionne avec l'ancien ; les sites partagent l'origine `sapeuri2.github.io` (même localStorage).
+- Interface simple, pour lui seul. Règles de qualité du contenu (README de la grammaire) valables partout.
+- **Avant chaque push** : `node tools/verifier.mjs` + `node tools/test-parcours.mjs` sur chaque appli touchée + test navigateur
+  au format téléphone (sans débordement horizontal) de ce qui a changé. (L'outil de déploiement fait tout ça.)
+- Commits en français, avec les lignes d'attribution :
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` et `Claude-Session: https://claude.ai/code/session_01Df1sWW38qUUPNLUDjV2C3y`.
+  Ne jamais mettre d'identifiant de modèle ailleurs (code, PR…). Pas de PR sans demande explicite.
+
+## 3. Les dépôts et sites
+
+| Appli | Dépôt | Site | Couleur | Rôle |
+|---|---|---|---|---|
+| Grammaire | Sapeuri2/nihongo-grammaire | sapeuri2.github.io/nihongo-grammaire/ | rouge #b23a48 | instance contenu |
+| Vocabulaire | Sapeuri2/nihongo-vocabulaire | …/nihongo-vocabulaire/ | bleu #2a5fa8 | instance contenu |
+| Kanji | Sapeuri2/nihongo-kanji | …/nihongo-kanji/ | vert #2e7d5b | instance contenu |
+| Challenger | Sapeuri2/nihongo-exo | …/nihongo-exo/ | violet #6b3fb5 | moi seul |
+| Central | Sapeuri2/nihongo-central | (pas de site) | — | moi |
+
+- Tous publics (Pages gratuit l'exige). `main` publiée par Pages. **Central** : je travaille sur la branche
+  `claude/nihongo-central-agent-ri85s3` (c'est sa branche de travail/défaut ; pas de `main` pour l'instant).
+- Vocabulaire : l'ancienne branche `ccr-e2a604b3-9okw8y` a été supprimée par l'utilisateur ; `main` par défaut. Pas de `.nojekyll` au vocabulaire (Jekyll actif, sans effet gênant aujourd'hui).
+- Dépôt exo : créé par l'utilisateur (avait une image `recruteur.png`, supprimée à sa demande), README ajouté par moi.
+- Clones de travail : `/home/user/nihongo-<appli>` (l'outil de déploiement les attend à côté de nihongo-central).
+  Dans une nouvelle session : `add_repo` (accès push) pour les 4 dépôts d'applis, puis `git clone --depth 1` un par un.
+- Environnement Claude (Default) : réseau limité ; hôtes ajoutés avec l'accord de l'utilisateur : `sapeuri2.github.io`
+  (vérifier les sites en ligne), `ai.google.dev` (mais la doc a déménagé vers aistudio.google.com, **bloqué** ; j'ai lu le
+  paquet npm officiel `@google/genai` 3.1.0 à la place — npm est autorisé). `generativelanguage.googleapis.com` n'est pas
+  autorisé (inutile : c'est le navigateur de l'utilisateur qui appelle Gemini). Pas de `gh` ; outils GitHub MCP.
+  Je n'ai pas le droit de créer de dépôt (l'utilisateur le fait).
+
+## 4. Historique (ce qui a été fait, dans l'ordre)
+
+- **Phase 0** (état des lieux) : les 3 applis avaient le moteur 720473c identique octet pour octet ; seule la grammaire
+  avait `tools/test-parcours.mjs` (commit 587c30c). Personne n'avait modifié le moteur hors grammaire.
+- **Phase 1** (détachement) : `tools/maj-moteur.sh` supprimé partout ; `MOTEUR.md` réécrit (qui modifie quoi) ; README à jour ;
+  test-parcours commun (marche avec autoNext ; `tools/test-parcours-init.js` au vocabulaire coupe les rappels surprise
+  `nv-memo-v1` freq jamais ; option `ETAPES=n`) ; CLAUDE.md et docs/DEMANDES-MOTEUR.md du kanji : « agent central ».
+- **Phase 2** : 2.1 noyau + applis dans central, `tools/deployer.mjs`, tests, déploiement à vide (moteur 38bdf5e,
+  `moteur-version.json`) ; 2.2 progression et Ma liste gardent les champs inconnus + copie `<clé>:secours` si illisible
+  (moteur 144c7bd) — **un bug à moi y a été attrapé avant publication** : constante déclarée après `let state = load()`
+  (zone morte) → l'appli aurait ignoré la progression ; corrigé (déclarations de fonction) + test de relecture ;
+  2.3 `js/app.js` découpé en 11 modules sans changement visible (moteur d8b0b4c), vérifié par instantanés identiques.
+- **Lot backlog 9-7-2-3-6** (moteur 259571a) : défilement, « Leçon suivante », 📌 Ma liste + correctifs (champ `star`,
+  lecture unique, sens pris dans les tableaux), ⭐ sur les leçons, bouton FR.
+- **Challenger** (moteur fa1ee3c dans les 4 applis) + réglages (b300dc5, exo seulement) : voir § 7.
+
+## 5. Architecture du code (résumé ; détail dans ARCHITECTURE.md)
+
+- `noyau/` = moteur commun (source de vérité) ; `applis/<appli>/` = code propre (config.js, theme.css, index.html,
+  manifeste, icônes ; vocabulaire : bulle `js/memo.js` + `css/memo.css` + `tools/test-parcours-init.js` ; exo : tout son code
+  + `deploiement.json`). **`js/config.js` est géré par moi** (décision prise), les instances demandent les réglages.
+- Modules du noyau (`js/`) : app (entrée, routage, clics, défilement), contexte (`ctx.C`, `ctx.session`, `ctx.prevHash`,
+  `ctx.render`, `go`), cours, progression, tirage, points-cles, seance, vues, ma-liste, bulle, ui ; + state, sync, liste, text.
+  Table des imports sans cycle dans ARCHITECTURE.md. `sw.js` : liste CORE à tenir à jour (contrôlée).
+- La bulle du vocabulaire dépend de : `js/text.js` (esc, rich), `.top .furi-toggle` (doit rester le 1er : le bouton FR a la
+  classe `fr-toggle`), `body.nofuri`, classes `.btn .choice .fb .top`.
+
+## 6. Données à ne jamais casser
+
+- localStorage : `ng-state-v1`, `ng-state-v1:seance`, `ng-sync` (grammaire) ; `nv-…` + `nv-memo-v1` (vocabulaire) ;
+  `nk-…` (kanji) ; `nx-state-v1`, `nx-state-v1:seance`, `nx-sync`, `nx-ia` (Challenger ; `nx-ia` = clé Gemini + modèle +
+  compteur du jour, **jamais synchronisé**) ; communs : `nihongo-ma-liste-v1`, `nihongo-ma-liste-gist`.
+  Copies de secours éventuelles : `<clé>:secours`. Préfixe `nc-` réservé.
+- Gists : `nihongo-grammaire-progression.json`, `nihongo-vocabulaire-progression.json`, `nihongo-kanji-progression.json`,
+  `nihongo-exo-progression.json`, `nihongo-ma-liste.json` (commun).
+- Identifiants : grammaire `n5-NN`, `n5-NN-eNN`, `adj-…`, `forme-te-…` ; vocabulaire `v5-NN`, `v5-NN-eNN`, `v5-b0N-tNN`,
+  `v5-x0N-NN` ; kanji `k5-NN`, `k4-NN` (leçon 31 = `k4-01`), `<leçon>-<kanji|mot>-<famille>` (renommer un mot change l'id).
+  **N4 validé** : vocabulaire `v4-41…v4-80`, blocs `v4-b09…`, tests `v4-b09-tNN`, examens `v4-x05-NN`, fichiers
+  `data/n4/bloc09.json`, `"level": "N4"` ; grammaire pareil avec `n4-41…`.
+- Formats de stockage : progression `{v, resetAt, lessons, tests, items, settings{furigana, bubble, traduction, t},
+  stats, etoiles{id:{on,t}}, + champs inconnus gardés}` ; Ma liste `{v, items, supprimes}`.
+- Règles : lecture tolérante (champs inconnus gardés, ceux du Gist gagnent) ; un nouveau champ a sa règle de fusion
+  (`etoiles` : décision la plus récente, retraits datés ; Challenger : `fusionChamp`) ; noyau **toujours déployé dans
+  toutes les applis en même temps** (Ma liste commune) ; un site sur la même origine lit les clés des autres, n'y écrit
+  jamais (étoiler passe par le lien `#/lecon/<id>/etoiler` de l'appli) ; aucun script extérieur (clé GitHub lisible).
+- Tests de référence : `tests/attendus/fusions.json` (calculé avec 720473c) — ne jamais régénérer sans raison.
+
+## 7. Le Challenger (nihongo-exo) — décisions de l'utilisateur et état
+
+Décisions : appli à part, **violette**, nom « Challenger », titre 挑戦 ; **IA intervient beaucoup** (stratégie, questions,
+adaptation, explication des erreurs) ; **Gemini gratuit** (pas d'argent ; Claude API impossible : l'abonnement à 22 $ ne
+donne pas de clé, l'API se paie à part sur la Console) ; il a créé sa clé et choisi **Gemini 3.8 Flash** (bon choix) ;
+**consomme seulement quand il travaille** (pas de tâche quotidienne) ; **30 questions** ; mélange saisie/fermées
+(~1/3 tapées) ; **20 % de nouveautés** (kanji/mots courants du JLPT du niveau, pas encore vus, et questions façon JLPT) ;
+accent sur ⭐ leçons et 📌 mots, mais le niveau en cours revient aussi ; il retient les ratés et **explique à la fin** ;
+**propose d'étoiler** ; séance interrompue **reprise plus tard** ; mode sans IA ; il pensait à Vercel → resté sur GitHub
+Pages (même origine = lecture directe des progressions).
+
+Fonctionnement : `exo-sources` lit le contenu (`../nihongo-<appli>/data/…`) et la progression des 3 applis ;
+`exo-strategie` (consignes fixes SYSTEME_SEANCE / SYSTEME_BILAN, schémas JSON, message compact ~1 300 caractères) ;
+`exo-ia` (Gemini `v1beta`, `x-goog-api-key`, `responseMimeType` + `responseJsonSchema`, réessai sans schéma si refusé,
+modèle Flash choisi via la liste des modèles, compteur d'appels/tokens du jour, erreurs lisibles : clé, quota 429, réseau) ;
+`exo-seance` (reprises de la banque d'abord pendant que l'IA écrit ; erreurs revenant une fois ; saisie normalisée
+kana/katakana/ponctuation ; réponse libre différente = « à vérifier » jugée au bilan ; bilan = seulement les erreurs ;
+carnet ≤ 120 mots réécrit ; banque ≤ 800 questions ; bilans ≤ 20) ; `exo-outils` (fonctions pures testées) ;
+`exo-vues`, `app` (redessin suspendu pendant la composition IME). Coût mesuré par l'utilisateur : **~3 100 tokens pour
+écrire une séance**, 2 appels par séance.
+
+Réglages du 2026-11-11 (validés) : sens ≠ lecture (faire produire la lecture quand le sens est connu ; monter d'un cran
+reconnaître → lire → écrire ; carnet note sens et lecture à part) ; consigne interdite de contenir la réponse, la lecture
+ou la décomposition du kanji + contrôle sur place (question écartée si réponse dans la consigne ou kana entre parenthèses,
+sauf « (ひらがな) » etc.) ; traduction affichée une seule fois en remise en ordre ; **consignes courtes en japonais quand la
+réussite des 3 dernières séances ≥ 75 %**, français pour nouveautés et consignes difficiles. **Bilan : ne pas toucher.**
+
+Observé dans ses captures (thème sombre) : question d'ordre 大きな門の前で友だちに ; 森 (forêt) avec indice « trois arbres »
+(corrigé) ; 池 avec « étang (いけ) » (corrigé, il avait aimé la question) ; さんじはん tapé.
+
+**Prochaine étape annoncée par l'utilisateur : « on doit voir un truc sur le module challenge »** (sujet pas encore donné).
+
+## 8. Outils et commandes
+
+- Déployer (depuis nihongo-central, dépôts clonés à côté, central commité) :
+  `node tools/deployer.mjs --rapide` (essai, remet les dépôts en état) ;
+  `node tools/deployer.mjs --pousser --message "Moteur {version} : …"` (tests complets, push si tout est vert) ;
+  `--applis exo` pour du code propre à une appli (le noyau doit rester le même partout). Le kanji complet ≈ 13 min →
+  lancer en arrière-plan. L'outil refuse : central non commité, dépôt pas propre / pas sur main, code modifié dans une appli
+  depuis le dernier déploiement (vérifié), clé de stockage changée, fichier manquant (CORE, imports, index.html).
+- Tests central : `node --test tests/*.test.mjs` (67) ; `node tests/fonctions.mjs <appli>` (défilement, Leçon suivante,
+  📌, ⭐, FR, lien /etoiler, 412 et 360 px) ; `node tests/exo.mjs` (4 applis montées, fausse Gemini via page.route) ;
+  `node tests/instantanes.mjs <appli> <dossier central> <sortie>` (non-régression : heure et hasard figés,
+  `page.clock.install` + `pauseAt`) avec `git worktree add` pour l'ancienne version.
+- ESLint (hors dépôt) : `npm install eslint@9 globals@15` dans le scratchpad, config `no-undef` + `no-unused-vars`, copier
+  les fichiers dans `src/` (les chemins hors du dossier de config sont ignorés) ; sortie JSON.
+- Pièges vus : Playwright clique au centre de `#app` sur un bouton désactivé → cliquer `.sess-title` ; `sessionStorage`
+  pour ne semer le localStorage qu'une fois ; ne jamais `sleep` en avant-plan (utiliser `until …; do sleep; done` ou
+  l'arrière-plan) ; un `| tail` bufferise la sortie d'une commande en arrière-plan.
+- Vérif en ligne : attendre que `…/moteur-version.json` montre la version, comparer les empreintes, test Playwright
+  sur le vrai site (scripts dans le scratchpad, à réécrire au besoin).
+- Versions en ligne au 2026-11-12 : grammaire/vocabulaire/kanji moteur **fa1ee3c** ; exo **b300dc5** (noyau identique).
+
+## 9. Ce qui reste (voir BACKLOG.md)
+
+- Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau
+  jusqu'à la dernière leçon validée) — défauts proposés (dans la bulle ; « vus » = leçons validées ; verso on/kun/sens ;
+  vocabulaire aussi ? à demander) et un champ `kanji` structuré par leçon à demander à l'instance kanji. Pas encore validés.
+- Instances : kanji B1 (révisions par carte `card`, `intervals [0,1,2,4,7,15,30,60]`, `slowMs 8000`, `dailyReviewMax 30`,
+  `reviewGate` à demander), B2 (journal + `#/stats`), B3 (`recallScope: 'level'`), B4 (saisie `input`), B5 (grille de 20),
+  B6 (tracé `draw`), B7 (`fullExam`) ; vocabulaire V-1 (mots en kana coupés dans le tableau `words` sur téléphone),
+  V-3 (pastille de la bulle qui recouvre les boutons). A1, A2, A3, V-2 faits.
+- Contenu (instances) : kanji — phrases pour les kanji N4 à 2-3 exemples, bulle quand l'utilisateur donne des kanji ;
+  grammaire — relecture ou N4 au choix de l'utilisateur ; vocabulaire — N4 au format validé.
+- Dernières réponses des instances : toutes à jour et vertes après la phase 1 ; l'utilisateur ne leur avait encore rien
+  répondu sur leur contenu (je lui ai suggéré des réponses).
