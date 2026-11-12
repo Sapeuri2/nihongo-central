@@ -168,6 +168,11 @@ Réglages du 2026-11-12, suite (validés) :
   « ignore Gemini, fais comme avant » → tests avec la fausse IA seulement ; clé effacée du scratchpad. Idées non faites :
   réessai auto sur 503 + modèle de secours, compteur « appels du jour / 20 ». Il pense acheter 5 $ de Claude (Sonnet) plus tard.
   Environnement Claude « nihongo » créé (hôtes : sapeuri2.github.io, ai.google.dev, generativelanguage.googleapis.com).
+- **Claude ajouté (2026-11-12)** : il a acheté **5 $ de crédits** sur la Console (compte créé ; recharge auto conseillée
+  désactivée). Réglages : choix Gemini / Claude (boutons radio), clé Claude sur l'appareil (`nx-ia.cleClaude`), modèle
+  Sonnet 5.5 par défaut (Haiku 5.5, Opus 5.5 au choix), effort `low`, coût estimé affiché (accueil : du jour et total).
+  Estimation : ~0,08 $ par séance avec Sonnet → ~60 séances avec 5 $ (à vérifier sur sa 1re vraie séance).
+  **Je n'utilise jamais sa clé** : tests avec une fausse API Claude ; CORS de api.anthropic.com vérifié (OPTIONS, sans clé).
 
 ## 8. Outils et commandes
 

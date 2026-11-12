@@ -183,6 +183,9 @@ Appli sans cours à elle, gérée entièrement par l'agent central (pas d'instan
   `fusionChamp`), série `nx-state-v1:seance`, Gist `nihongo-exo-progression.json`. Clé IA : `nx-ia` (sur l'appareil
   seulement, jamais synchronisée).
 - **Sans IA** (pas de clé, quota, hors ligne) : exercices existants des 3 applis, bilan avec leurs explications.
-- `exo-ia.js` : seul fichier qui parle à Gemini (`generativelanguage.googleapis.com/v1beta`, en-tête `x-goog-api-key`,
-  `generationConfig.responseJsonSchema`, modèle Flash choisi via `models` list). Pour passer à Claude : y ajouter un
-  fournisseur.
+- `exo-ia.js` : seul fichier qui parle à l'IA, au choix de l'utilisateur (`nx-ia.fournisseur`) :
+  Gemini (`generativelanguage.googleapis.com/v1beta`, en-tête `x-goog-api-key`, `generationConfig.responseJsonSchema`,
+  modèle Flash choisi via `models` list) ou Claude (`api.anthropic.com/v1/messages`, en-têtes `x-api-key`,
+  `anthropic-version: 2026-10-21`, `anthropic-dangerous-direct-browser-access: true` — CORS vérifié ; `output_config`
+  `{ effort: 'low', format: json_schema }` avec `schemaClaude` qui ferme chaque objet ; clé testée par `GET /v1/models`,
+  sans dépense ; coût estimé par appel, `MODELES_CLAUDE` = Sonnet 5.5 par défaut, Haiku 5.5, Opus 5.5).

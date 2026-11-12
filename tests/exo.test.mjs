@@ -119,3 +119,19 @@ test('consigne qui donne la réponse : question écartée', () => {
   assert.ok(O.validerQuestion({ ...saisie, consigne: '＿に入るものは？（ひらがな）' }));
   assert.equal(O.validerQuestion({ ...saisie, consigne: 'Écris さんじはん.' }), null);
 });
+
+test('Claude : schéma adapté aux sorties structurées, coût d\'un appel', async () => {
+  const IA = await charger(monter('exo'), 'js/exo-ia.js');
+  const St = await charger(monter('exo'), 'js/exo-strategie.js');
+  const s = IA.schemaClaude(St.SCHEMA_SEANCE);
+  const objets = [];
+  (function parcourir(x) { if (x && typeof x === 'object') { if (x.type === 'object') objets.push(x); Object.values(x).forEach(parcourir); } })(s);
+  assert.ok(objets.length >= 3 && objets.every(o => o.additionalProperties === false), 'chaque objet fermé');
+  assert.ok(s.properties.questions.items.properties.trous, 'le champ « trous » reste là');
+  assert.equal(St.SCHEMA_SEANCE.additionalProperties, undefined, 'le schéma de Gemini n’est pas modifié');
+  // Sonnet 5.5 : 2 $ / 10 $ par million de tokens.
+  assert.equal(IA.coutClaude({ input_tokens: 5000, output_tokens: 7000 }, 'claude-sonnet-5-5').toFixed(3), '0.080');
+  assert.equal(IA.coutClaude({ input_tokens: 1e6, output_tokens: 0 }, 'claude-haiku-5-5'), 0.1);
+  assert.equal(IA.dollars(0.0805), '0,08 $');
+  assert.equal(IA.dollars(0.004), '0,004 $');
+});

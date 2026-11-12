@@ -350,6 +350,58 @@ try {
   await p.waitForFunction(() => location.hash.startsWith('#/bilan/'), null, { timeout: 15000 });
   await p.waitForSelector('.big-score');
   mode = 'normal';
+
+  // ---------- 4 bis. Claude (fausse API Anthropic) : clé testée sans dépense, séance, coût affiché ----------
+  trace = 'claude';
+  const claude = { modeles: 0, messages: [] };
+  await p.context().route('https://api.anthropic.com/**', async route => {
+    const req = route.request();
+    const h = req.headers();
+    if (h['x-api-key'] !== 'sk-ant-test') return route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }) });
+    if (req.method() === 'GET') { claude.modeles++; return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ data: [{ id: 'claude-sonnet-5-5' }, { id: 'claude-haiku-5-5' }, { id: 'claude-opus-5-5' }] }) }); }
+    const corps = JSON.parse(req.postData());
+    claude.messages.push({ h, corps });
+    const n = +(corps.messages[0].content.match(/Questions à écrire : (\d+)/) || [])[1] || 20;
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify({
+      id: 'msg_test', type: 'message', role: 'assistant', model: corps.model, stop_reason: 'end_turn',
+      content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(questionsPour(n)) }],
+      usage: { input_tokens: 5000, output_tokens: 7000 },
+    }) });
+  });
+  await p.goto(`${URL0}#/reglages`);
+  await p.waitForSelector('#cle-claude');
+  await p.fill('#cle-claude', 'sk-ant-faux');
+  await clic(p, '[data-act="cle-claude"]');
+  await p.waitForFunction(() => document.getElementById('claude-msg')?.textContent.includes('✗'));
+  await p.fill('#cle-claude', 'sk-ant-test');
+  await clic(p, '[data-act="cle-claude"]');
+  await p.waitForFunction(() => document.getElementById('claude-msg')?.textContent.includes('✓'));
+  let iaC = await p.evaluate(() => JSON.parse(localStorage.getItem('nx-ia')));
+  ok(iaC.fournisseur === 'claude' && iaC.cleClaude === 'sk-ant-test' && iaC.cle === 'AIza-test', 'clé Claude enregistrée, Claude choisi, clé Gemini gardée');
+  ok(claude.modeles >= 1 && claude.messages.length === 0, 'clé Claude testée sans dépenser (liste des modèles)');
+  ok(!JSON.stringify(await etatExo(p)).includes('sk-ant'), 'la clé Claude n’est jamais dans la progression (synchronisée)');
+  await debord(p, 'réglages avec Claude', 412);
+  await p.goto(URL0);
+  await p.waitForSelector('.hero');
+  await clic(p, '.hero [data-act="demarrer"]');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('nx-state-v1:seance'))?.gen === 'faite', null, { timeout: 15000 });
+  ok(claude.messages.length === 1, 'séance : un appel à Claude');
+  const { h: hc, corps: cc } = claude.messages[0];
+  ok(hc['anthropic-version'] && hc['anthropic-dangerous-direct-browser-access'] === 'true', 'en-têtes Claude (version, appel depuis le navigateur)');
+  ok(cc.model === 'claude-sonnet-5-5' && cc.output_config?.effort === 'low' && cc.output_config?.format?.type === 'json_schema', 'Sonnet 5.5, effort bas, JSON imposé');
+  ok(cc.output_config.format.schema.additionalProperties === false && !('temperature' in cc), 'schéma fermé, pas de temperature');
+  ok(typeof cc.system === 'string' && cc.system.includes('Challenger'), 'consignes fixes envoyées en « system »');
+  s = await seanceStockee(p);
+  ok(Object.keys(s.questions).length >= 20, `questions de Claude reçues (${Object.keys(s.questions).length})`);
+  await clic(p, '[data-act="abandonner"]');
+  await p.waitForSelector('.hero');
+  ok(/Claude Sonnet 5\.5 · aujourd’hui : \d+ appels? · 0,08 \$/.test(await p.textContent('.ia-etat')), `accueil : coût affiché (${await p.textContent('.ia-etat')})`);
+  await p.goto(`${URL0}#/reglages`);
+  await p.waitForSelector('#cle-claude');
+  await p.check('input[data-act="fournisseur"][value="gemini"]');
+  await pause(p);
+  iaC = await p.evaluate(() => JSON.parse(localStorage.getItem('nx-ia')));
+  ok(iaC.fournisseur === 'gemini' && iaC.cleClaude === 'sk-ant-test', 'retour à Gemini en un clic, clé Claude gardée');
   await p.context().close();
 
   // ---------- 5. Sans clé, à 360 px ----------
