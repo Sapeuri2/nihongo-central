@@ -174,8 +174,9 @@ Appli sans cours à elle, gérée entièrement par l'agent central (pas d'instan
 - **Lit** (jamais n'écrit) le contenu des 3 applis (`../nihongo-<appli>/data/…`, même origine) et leur progression
   (`ng-`/`nv-`/`nk-state-v1`), plus Ma liste (commune, où il peut épingler un mot). Étoiler une leçon passe par un lien
   vers son appli (`#/lecon/<id>/etoiler`) : c'est l'appli elle-même qui écrit.
-- **Séance** : cibles choisies sur place (⭐, 📌, niveau en cours le plus faible, nouveautés = prochaines leçons de kanji
-  et de vocabulaire du niveau + mots JLPT au choix de l'IA) → un appel Gemini (stratégie + questions, JSON avec schéma)
+- **Séance** : cibles choisies sur place (leçons cochées dans `#/choisir` pour cette séance seulement, part fixe de
+  grammaire, ⭐, 📌, autres leçons faites tirées au hasard pondéré, nouveautés = prochaines leçons de kanji
+  et de vocabulaire du niveau + mots JLPT au choix de l'IA ; types de question : choix, saisie, trous, ordre) → un appel Gemini (stratégie + questions, JSON avec schéma)
   pendant que l'utilisateur commence par les questions à revoir → réponses vérifiées sur place (saisie : normalisation
   kana ; réponse libre différente = « à vérifier ») → un appel de bilan avec seulement les erreurs → carnet réécrit.
 - **Données** : progression `nx-state-v1` (items = Leitner des questions, + `banque`, `carnet`, `bilans`, fusionnés par

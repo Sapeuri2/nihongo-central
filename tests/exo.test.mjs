@@ -33,13 +33,57 @@ test('questions de l\'IA : les bonnes passent, les mauvaises sont jetées', () =
 });
 
 test('répartition d\'une séance de 35 questions', () => {
-  const parts = { reprise: 0.25, nouveau: 0.2, grammaire: 0.5, saisie: 0.4 };
+  const parts = { reprise: 0.25, nouveau: 0.2, grammaire: 0.5, saisie: 0.4, trous: 3 };
   const q = O.quotas(35, parts, 100);
-  assert.deepEqual([q.reprise, q.nouveau, q.grammaire, q.epingle, q.niveau, q.saisie], [9, 7, 10, 5, 4, 10]);
+  assert.deepEqual([q.reprise, q.nouveau, q.choisies, q.grammaire, q.epingle, q.niveau, q.saisie, q.trous], [9, 7, 0, 10, 4, 5, 10, 3]);
   const sans = O.quotas(35, parts, 0);
   assert.equal(sans.reprise, 0);
   assert.equal(sans.nouveau + sans.grammaire + sans.epingle + sans.niveau, 35);
+  const f = O.quotas(35, parts, 100, { focus: true });
+  assert.ok(f.choisies >= 14 && f.choisies > f.grammaire + f.epingle + f.niveau, 'leçons choisies : la plus grosse part');
+  assert.equal(f.reprise + f.nouveau + f.choisies + f.grammaire + f.epingle + f.niveau, 35);
   assert.equal(O.quotas(30, { reprise: 0.25, nouveau: 0.2, saisie: 0.33 }, 100).grammaire, 0); // sans part de grammaire
+});
+
+test('questions à trous : validation et correction trou par trou', () => {
+  const q = {
+    type: 'trous', cible: 'G:n5-20', consigne: 'Ici, c’est interdit de fumer.', jp: '**森**の中で、たばこを①【吸う】。ここは②です。',
+    trous: [{ reponses: ['すってはいけません', '吸ってはいけません'], script: 'kana' }, { reponses: ['きんえん', '禁煙'] }, { indication: '読み：森', reponses: ['もり'] }],
+    explication: 'interdiction',
+  };
+  const v = O.validerQuestion(q);
+  assert.ok(v && v.trous.length === 3 && v.trous[1].script === 'kana');
+  assert.equal(O.validerQuestion({ ...q, trous: q.trous.slice(0, 1) }), null, 'au moins 2 trous');
+  assert.equal(O.validerQuestion({ ...q, jp: 'たばこを①。' }), null, 'trou sans marque ni indication');
+  assert.equal(O.validerQuestion({ ...q, jp: q.jp + '④' }), null, 'marque sans trou');
+  assert.equal(O.validerQuestion({ ...q, trous: [q.trous[0], q.trous[1], { indication: '読み：森 (もり)', reponses: ['もり'] }] }), null, 'indication qui donne la réponse');
+  assert.equal(O.validerQuestion({ ...q, consigne: 'Mets 吸う à la forme てはいけない.' }), null, 'consigne qui nomme la forme');
+  assert.deepEqual(O.verifierTrous(['すってはいけません', '禁煙', 'もり'], v), { res: 'ok', detail: ['ok', 'ok', 'ok'] });
+  assert.equal(O.verifierTrous(['すってもいいです', 'きんえん', 'もり'], v).res, 'faux');
+  assert.deepEqual(O.verifierTrous(['すってはいけません', 'きんえん', 'しん'], v).detail, ['ok', 'ok', 'faux']);
+});
+
+test('la forme à produire n\'est jamais nommée dans la consigne', () => {
+  for (const c of ['Mets à la forme て.', 'Complète avec la forme ている', 'Choisis : て形', 'Mets au passé', 'Conjugue au négatif', 'ない形で書いて']) assert.ok(O.formeNommee(c), c);
+  for (const c of ['Complète la phrase.', 'Ici, c’est interdit.', 'Traduis : il est allé en ville.', 'Écris la lecture en hiragana (ひらがな).', '＿に入るものは？']) assert.ok(!O.formeNommee(c), c);
+  assert.ok(O.validerQuestion({ type: 'saisie', consigne: 'Il habite ici depuis 3 ans.', jp: 'ここに＿【住む】。', reponses: ['すんでいます'] }));
+  assert.equal(O.validerQuestion({ type: 'saisie', consigne: 'Forme ている de 住む', jp: 'ここに＿。', reponses: ['すんでいます'] }), null);
+  assert.ok(O.validerQuestion({ type: 'choix', consigne: 'Choisis la forme qui convient.', jp: 'ここで＿。', choix: ['すってはいけません', 'すってもいいです', 'すっています', 'すってください'], bonne: 0 }), 'en choix, comparer des formes reste permis');
+});
+
+test('tirage pondéré : sans doublon, les poids comptent, tout peut revenir', () => {
+  const lecons = ['a', 'b', 'c', 'd', 'e'];
+  let graine = 3;
+  const alea = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
+  const n = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+  for (let k = 0; k < 2000; k++) {
+    const t = O.tirerPondere(lecons, l => (l === 'a' ? 10 : 1), 2, alea);
+    assert.equal(new Set(t).size, 2);
+    t.forEach(l => n[l]++);
+  }
+  assert.ok(n.a > n.b * 2, 'la leçon faible revient plus souvent');
+  assert.ok(Object.values(n).every(x => x > 0), 'toutes les leçons reviennent');
+  assert.deepEqual(O.tirerPondere(lecons, () => 1, 9).length, 5);
 });
 
 test('reprises : ce qui est à revoir, le plus fragile d\'abord', () => {

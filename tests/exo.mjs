@@ -63,10 +63,12 @@ function questionsPour(n) {
     { type: 'choix', cible: `G:${ETOILEE}`, style: '文法形式', consigne: 'Complète la phrase.', jp: '{雨|あめ}が＿。', fr: 'Il pleut.', choix: ['ふります', 'あります', 'います', 'します'], bonne: 0, explication: '雨が降る : il pleut.', intention: 'verbe de la pluie' },
     { type: 'saisie', cible: 'mot:日本', style: '読み', consigne: 'Écris la lecture en hiragana.', jp: '**日本**', reponses: ['にほん', 'にっぽん'], script: 'kana', explication: '日本 se lit にほん.' },
     { type: 'saisie', cible: `G:${A_ETOILER}`, style: 'traduction', consigne: 'Traduis : « Je vais au Japon. »', reponses: ['{日本|にほん}に{行|い}きます'], script: 'libre', explication: 'に marque la destination.' },
+    { type: 'trous', cible: `G:${ETOILEE}`, style: '文法形式', consigne: 'Ici, c’est interdit.', jp: '**森**の中で、たばこを①【吸う】。ここは②です。', fr: 'Dans la forêt, on ne fume pas. Ici, c’est non-fumeur.', trous: [{ reponses: ['すってはいけません', '{吸|す}ってはいけません'], script: 'kana' }, { reponses: ['きんえん', '{禁煙|きんえん}'], script: 'kana' }, { indication: '読み：森', reponses: ['もり'], script: 'kana' }], explication: '① interdiction : てはいけません ; ② 禁煙 ; ③ 森 = もり.' },
     { type: 'ordre', cible: `G:${A_ETOILER}`, style: '文の組み立て', consigne: 'Remets dans l’ordre.', fr: 'Je suis étudiant.', morceaux: ['{私|わたし}', 'は', '{学生|がくせい}', 'です'], explication: 'A は B です.' },
   ];
-  const out = [{ type: 'choix', consigne: 'invalide', choix: ['a', 'a', 'b'], bonne: 9 }, { type: 'inconnu' }];
-  for (let i = 0; out.length < n + 2; i++) out.push({ ...qs[i % qs.length], explication: `${qs[i % qs.length].explication} (${i})` });
+  const out = [{ type: 'choix', consigne: 'invalide', choix: ['a', 'a', 'b'], bonne: 9 }, { type: 'inconnu' },
+    { type: 'saisie', cible: `G:${ETOILEE}`, consigne: 'Mets 住む à la forme ている.', jp: 'ここに＿。', reponses: ['すんでいます'], script: 'kana', explication: 'forme nommée : à jeter' }];
+  for (let i = 0; out.length < n + 3; i++) out.push({ ...qs[i % qs.length], explication: `${qs[i % qs.length].explication} (${i})` });
   return { strategie: 'On insiste sur ta leçon étoilée et sur la lecture des mots épinglés.', questions: out };
 }
 async function routeIA(route) {
@@ -156,12 +158,25 @@ async function repondre(p, faux) {
     const juste = q.reponses[0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
     await p.fill('#saisie', faux ? (q.script === 'libre' ? '日本へ行きます' : 'ちがう') : juste);
     await clic(p, '[data-act="valider-saisie"]');
+  } else if (q.type === 'trous') {
+    for (const [i, t] of q.trous.entries()) await p.fill(`#trou-${i}`, faux && i === 1 ? 'ちがう' : t.reponses[0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1'));
+    await clic(p, '[data-act="valider-saisie"]');
   } else {
     const n = q.morceaux.length;
     for (const i of Array.from({ length: n }, (_, k) => (faux ? n - 1 - k : k))) await clic(p, `.bank [data-act="placer"][data-i="${i}"]`);
     await clic(p, '[data-act="valider-ordre"]');
   }
   return { id, q };
+}
+
+// Question à trous qui vient d'être répondue : correction trou par trou, réponses écrites dans la phrase.
+async function verifTrous(p, faux) {
+  const fb = await p.textContent('.fb');
+  ok(faux ? fb.includes('Raté') && (await p.$$('.attendus li.ko')).length === 1 : fb.includes('Correct'), `trous : correction trou par trou (${fb.slice(0, 40)})`);
+  ok((await p.$$('.trou-marque.filled')).length === 2, 'trous : la phrase montre les réponses à la place de ① ②');
+  await debord(p, 'question à trous', 412);
+  if (process.env.CAPTURES) await p.screenshot({ path: join(process.env.CAPTURES, `trous-${faux ? 'faux' : 'juste'}.png`), fullPage: true });
+  return true;
 }
 
 let trace = '';
@@ -201,6 +216,9 @@ try {
   if (process.env.VOIR) console.log(msg);
   const partG = msg.split('Cibles grammaire (')[1]?.split('Cibles épinglées')[0] || '';
   ok(partG.includes(`G:${ETOILEE}`) && partG.includes('⭐') && /\d+ sur la GRAMMAIRE/.test(msg), 'grammaire : part fixe demandée, leçon étoilée en tête des cibles de grammaire');
+  ok(/AU MOINS 3 de type « trous »/.test(msg), 'au moins 3 questions à trous demandées');
+  ok(/Autres leçons déjà faites \(tirées au hasard/.test(msg), 'les autres leçons faites (pas seulement les épinglées) sont envoyées');
+  ok(envoye.systemInstruction.parts[0].text.includes('La consigne ne nomme JAMAIS la forme'), 'consignes de l’IA : forme à choisir soi-même');
   ok(msg.length < 9000, `message de séance compact (${msg.length} caractères)`);
   ok(msg.includes('Langue des consignes : français'), 'première séance (réussite inconnue) : consignes en français');
   ok(envoye.systemInstruction.parts[0].text.includes('Reconnaître un kanji n\'est pas savoir le lire'), 'consignes de l’IA : sens et lecture distingués');
@@ -211,7 +229,14 @@ try {
   let k = 0;
   const vus = new Set();
   // 6 réponses, puis interruption (rechargement) et reprise.
-  for (; k < 6; k++) { const r = await repondre(p, k % 3 === 1); premieres.push(r); await debord(p, `question ${r.q.type}`, 412); await clic(p, '[data-act="suivant"]'); }
+  let trousVu = false;
+  for (; k < 6; k++) {
+    const r = await repondre(p, k % 3 === 1);
+    premieres.push(r);
+    await debord(p, `question ${r.q.type}`, 412);
+    if (r.q.type === 'trous') trousVu = await verifTrous(p, k % 3 === 1);
+    await clic(p, '[data-act="suivant"]');
+  }
   await p.reload();
   await p.goto(URL0);
   await p.waitForSelector('.card.resume');
@@ -222,10 +247,13 @@ try {
   // Suite jusqu'au bilan.
   for (let n = 0; n < 80; n++) {
     if (!(await p.$('.exo-q'))) break;
-    const { id } = await repondre(p, (k++) % 3 === 1);
+    const faux = (k++) % 3 === 1;
+    const { id, q: qq } = await repondre(p, faux);
     vus.add(id);
+    if (qq.type === 'trous' && !trousVu) trousVu = await verifTrous(p, faux);
     await clic(p, '[data-act="suivant"]');
   }
+  ok(trousVu, 'une question à trous a été posée et corrigée');
   await p.waitForFunction(() => location.hash.startsWith('#/bilan/'), null, { timeout: 15000 });
   await p.waitForSelector('.big-score');
   ok(appels.bilan === 1, 'un appel pour le bilan');
@@ -266,6 +294,41 @@ try {
   await clic(p, '[data-act="abandonner"]');
   await p.waitForSelector('.hero');
 
+  // ---------- 3 bis. Je choisis mes leçons (pour cette séance seulement) ----------
+  trace = 'choisir';
+  await clic(p, '.hero a[href="#/choisir"]');
+  await p.waitForSelector('.choisir-liste', { state: 'attached' });
+  await debord(p, 'je choisis mes leçons', 412);
+  ok(await p.$eval('[data-act="demarrer-choix"]', b => b.disabled), 'rien de coché : bouton inactif');
+  const ouvrir = await p.$$('details.choisir summary');
+  for (const o of ouvrir) await o.click();
+  const kanjiId = await p.$eval('details.choisir:nth-of-type(3) input[data-act="cocher"]', i => i.dataset.id).catch(() => null);
+  await p.check(`input[data-id="G:${A_ETOILER}"]`);
+  if (kanjiId) await p.check(`input[data-id="${kanjiId}"]`);
+  ok((await p.textContent('[data-act="demarrer-choix"]')).includes(kanjiId ? '2 leçons' : '1 leçon'), 'compteur des leçons cochées');
+  ok((await p.$$('details.choisir[open]')).length === ouvrir.length, 'cocher ne referme pas les listes');
+  if (process.env.CAPTURES) await p.screenshot({ path: join(process.env.CAPTURES, 'choisir.png') });
+  await clic(p, '[data-act="demarrer-choix"]');
+  await p.waitForSelector('.exo-q, .attente', { timeout: 15000 });
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('nx-state-v1:seance'))?.gen === 'faite', null, { timeout: 15000 });
+  s = await seanceStockee(p);
+  const mc = appels.corps.at(-1).corps.contents[0].parts[0].text;
+  ok(s.choisies.includes(`G:${A_ETOILER}`) && (!kanjiId || s.choisies.includes(kanjiId)), 'séance : leçons choisies gardées dans la séance');
+  ok(mc.includes('Leçons choisies par lui') && mc.includes(`G:${A_ETOILER}`) && (!kanjiId || mc.includes(kanjiId)), 'leçons choisies envoyées à l’IA');
+  ok(s.quotas.choisies > s.quotas.grammaire + s.quotas.epingle + s.quotas.niveau, 'leçons choisies : la plus grosse part de la séance');
+  await clic(p, '[data-act="abandonner"]');
+  await p.waitForSelector('.hero');
+  await clic(p, '.hero a[href="#/choisir"]');
+  await p.waitForSelector('.choisir-liste', { state: 'attached' });
+  ok(!(await p.$('input[data-act="cocher"]:checked')), 'le choix ne vaut que pour une séance : plus rien de coché');
+  await clic(p, '.back');
+  await p.waitForSelector('.hero');
+  await clic(p, '.hero [data-act="demarrer"]');
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('nx-state-v1:seance'))?.gen === 'faite', null, { timeout: 15000 });
+  ok(!appels.corps.at(-1).corps.contents[0].parts[0].text.includes('Leçons choisies'), 'séance normale ensuite : plus de leçons choisies');
+  await clic(p, '[data-act="abandonner"]');
+  await p.waitForSelector('.hero');
+
   // ---------- 4. Quota épuisé : séance sans IA, bilan sans IA ----------
   trace = 'quota';
   mode = 'quota';
@@ -298,6 +361,10 @@ try {
   await clic(q, '.hero [data-act="demarrer-sans-ia"]');
   await q.waitForSelector('.exo-q');
   for (let n = 0; n < 4; n++) { await repondre(q, n === 1); await debord(q, 'question', 360); await clic(q, '[data-act="suivant"]'); }
+  await q.goto(`${URL0}#/choisir`);
+  await q.waitForSelector('.choisir-liste', { state: 'attached' });
+  for (const o of await q.$$('details.choisir summary')) await o.click();
+  await debord(q, 'je choisis mes leçons', 360);
   await q.goto(`${URL0}#/reglages`);
   await q.waitForSelector('#cle-ia');
   await debord(q, 'réglages', 360);

@@ -151,7 +151,23 @@ Challenger est là pour challenger ») : **35 questions** ; **part fixe de gramm
 **produire** (forme à taper avec le mot entre 【 】, traduction FR → JP, ordre de 5-7 morceaux, pièges proches, deux points
 dans une phrase) ; `partSaisie 0.4` ; nouveautés de grammaire N4 automatiques **quand toute la grammaire est faite** (il
 n'a pas dit s'il avait fini le N5) ; accueil : ⭐ comptées par appli (contrôle que ses étoiles sont lues).
-Répartition type (35, reprises dispo) : 9 reprises, 7 nouveautés, 10 grammaire, 5 épinglées, 4 niveau ; 10 à taper.
+Répartition type (35, reprises dispo) : 9 reprises, 7 nouveautés, 10 grammaire, 4 épinglées, 5 autres leçons ; 10 à taper.
+
+Réglages du 2026-11-12, suite (validés) :
+- **C'est lui qui choisit la forme** : la consigne ne nomme jamais la forme (« forme て », « au passé », « ない形 »…) ;
+  seul le contexte décide (ている / てはいけません / てもいいです…). Contrôle `formeNommee` : question saisie/trous écartée.
+- **Questions « trous »** : une phrase, 2 à 6 réponses tapées (①②… dans la phrase, ou indication « 読み：森 »), corrigées
+  trou par trou, mélange grammaire + vocabulaire + kanji. **Au moins 3 par séance**, pas de maximum (l'IA décide) : `trousMin`.
+- **Les épinglés sont une insistance**, pas une exclusivité : les autres leçons faites (tous niveaux, 3 applis) reviennent,
+  tirées au hasard pondéré (`tirerPondere` : ratées et anciennes plus souvent).
+- **« Je choisis mes leçons »** (`#/choisir`) : liste des leçons faites par appli, cases à cocher, **pour la prochaine séance
+  seulement** (rien d'enregistré : le choix vit dans la séance, `seance.choisies`) ; ~65 % de la séance dessus
+  (`quotas … { focus }`), l'IA garde le choix des questions. Sans choix : « Lancer une séance » comme avant.
+- **Gemini en vrai (essai du 2026-11-12 avec sa clé)** : 503 « forte demande » sur 3.8 Flash, appels qui pendent ~5 min,
+  **quota gratuit = 20 appels/jour** (je l'ai épuisé en réessayant : ne jamais boucler sur l'API). Il a ensuite dit
+  « ignore Gemini, fais comme avant » → tests avec la fausse IA seulement ; clé effacée du scratchpad. Idées non faites :
+  réessai auto sur 503 + modèle de secours, compteur « appels du jour / 20 ». Il pense acheter 5 $ de Claude (Sonnet) plus tard.
+  Environnement Claude « nihongo » créé (hôtes : sapeuri2.github.io, ai.google.dev, generativelanguage.googleapis.com).
 
 ## 8. Outils et commandes
 
