@@ -188,4 +188,4 @@ Appli sans cours à elle, gérée entièrement par l'agent central (pas d'instan
   modèle Flash choisi via `models` list) ou Claude (`api.anthropic.com/v1/messages`, en-têtes `x-api-key`,
   `anthropic-version: 2026-10-21`, `anthropic-dangerous-direct-browser-access: true` — CORS vérifié ; `output_config`
   `{ effort: 'low', format: json_schema }` avec `schemaClaude` qui ferme chaque objet ; clé testée par `GET /v1/models`,
-  sans dépense ; coût estimé par appel, `MODELES_CLAUDE` = Sonnet 5.5 par défaut, Haiku 5.5, Opus 5.5).
+  sans dépense ; coût estimé par appel (`onCout` → champ synchronisé `credit`, `fusionCredit`), `MODELES_CLAUDE` = Sonnet 5.5 par défaut, Haiku 5.5, Opus 5.5).

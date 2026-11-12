@@ -173,6 +173,11 @@ Réglages du 2026-11-12, suite (validés) :
   Sonnet 5.5 par défaut (Haiku 5.5, Opus 5.5 au choix), effort `low`, coût estimé affiché (accueil : du jour et total).
   Estimation : ~0,08 $ par séance avec Sonnet → ~60 séances avec 5 $ (à vérifier sur sa 1re vraie séance).
   **Je n'utilise jamais sa clé** : tests avec une fausse API Claude ; CORS de api.anthropic.com vérifié (OPTIONS, sans clé).
+- **Crédit Claude restant** (validé « Yep ») : pas d'API pour lire le solde (seule une clé d'administration donne les
+  dépenses : trop dangereuse dans une page, déconseillée). Donc : il saisit ses achats (« Ajouter ») et peut « Corriger »
+  avec le solde de la Console ; chaque appel ajoute son coût (tokens exacts × prix) au compteur de **son appareil**
+  (`nx-ia.appareil`) ; champ synchronisé `credit` dans la progression du Challenger (`fusionCredit` : achats réunis,
+  dépenses par appareil = la plus grande, correction la plus récente). Accueil : « 💳 il reste ≈ X $ (≈ N séances) ».
 
 ## 8. Outils et commandes
 

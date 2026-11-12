@@ -135,3 +135,20 @@ test('Claude : schéma adapté aux sorties structurées, coût d\'un appel', asy
   assert.equal(IA.dollars(0.0805), '0,08 $');
   assert.equal(IA.dollars(0.004), '0,004 $');
 });
+
+test('crédit Claude : achats, dépenses par appareil fusionnées, correction par le vrai solde', () => {
+  let pc = O.ajouterAchat({}, 5, 1);
+  pc = O.ajouterDepense(pc, 'pc', 0.08, 2);
+  pc = O.ajouterDepense(pc, 'pc', 0.02, 3);
+  const tel = O.ajouterDepense(pc, 'tel', 0.1, 4); // le téléphone a reçu la synchro puis a dépensé
+  const m = O.fusionCredit(pc, tel);
+  assert.equal(O.resteCredit(m).reste.toFixed(2), '4.80');
+  assert.deepEqual(O.fusionCredit(m, pc), O.fusionCredit(pc, m), 'fusion symétrique');
+  assert.equal(O.resteCredit(O.fusionCredit(m, pc)).reste.toFixed(2), '4.80', 'une vieille copie ne fait pas « rembourser »');
+  let c = O.corrigerCredit(m, 4.75, 5);
+  c = O.ajouterDepense(c, 'tel', 0.05, 6);
+  c = O.ajouterAchat(c, 10, 7);
+  assert.equal(O.resteCredit(c).reste.toFixed(2), '14.70', 'solde corrigé, dépenses et achats suivants comptés');
+  assert.equal(O.resteCredit({}), null, 'rien saisi : pas de reste affiché');
+  assert.equal(O.resteCredit(c).parSeance.toFixed(3), '0.125');
+});
