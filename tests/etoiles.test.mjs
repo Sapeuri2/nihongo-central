@@ -54,3 +54,17 @@ test('champ propre à une appli : sa règle de fusion est utilisée, les autres 
   assert.deepEqual(m.banque, { a: 1, b: 2 });
   assert.ok(!('banque' in S.merge(clone(PROG.pc), clone(PROG.tel))), 'pas de champ ajouté quand aucun côté ne l\'a');
 });
+
+test('niveau ouvert en avance (« Commencer le N4 ») : enregistré, synchronisé, la décision la plus récente l\'emporte', () => {
+  S.replace(clone(PROG.pc));
+  assert.equal(S.niveauOuvert('N4'), false);
+  S.setNiveauOuvert('N4', true);
+  assert.equal(S.niveauOuvert('N4'), true);
+  assert.equal(JSON.parse(stock.get('ng-state-v1')).niveaux.N4.on, true);
+  const ouvert = { ...clone(PROG.pc), niveaux: { N4: { on: true, t: 100 } } };
+  const ferme = { ...clone(PROG.tel), niveaux: { N4: { on: false, t: 300 } } };
+  for (const m of [S.merge(ouvert, ferme), S.merge(ferme, ouvert)]) assert.equal(m.niveaux.N4.on, false);
+  assert.equal(S.merge(ouvert, clone(PROG.tel)).niveaux.N4.on, true, 'l\'autre appareil (sans le champ) ne referme rien');
+  const m = S.merge(ouvert, clone(PROG.tel));
+  assert.deepEqual(Object.keys(m.lessons).sort(), Object.keys(S.merge(clone(PROG.pc), clone(PROG.tel)).lessons).sort(), 'progression intacte');
+});

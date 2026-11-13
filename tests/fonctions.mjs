@@ -245,6 +245,34 @@ try {
   ok(!(await p.$('.card.resume')), '« Abandonner » doit retirer la carte « Série en cours »');
   await p.context().close();
 
+  // ---------- Commencer le niveau suivant en avance (ex. le N4 sans finir le N5) ----------
+  const niveaux = [...new Set(blocks.map(b => b.level))];
+  {
+    const p = await nouvellePage();
+    if (niveaux.length < 2) ok(!(await p.$('.niveau-card')), 'un seul niveau : pas de bouton « Commencer »');
+    else {
+      const n2 = niveaux[1];
+      const premiere = blocks.find(b => b.level === n2).lessons[0];
+      const bouton = id => p.$eval(`.steps [data-type="lesson"][data-id="${id}"]`, b => b.disabled);
+      ok(await p.$('.niveau-card'), `bouton « Commencer le ${n2} » affiché`);
+      ok(await bouton(premiere.id), `${n2} fermé au départ`);
+      await clic(p, `[data-act="ouvrir-niveau"][data-niveau="${n2}"]`);
+      await p.waitForSelector('.niveau-ouvert');
+      ok(!(await p.$('.niveau-card')), 'carte retirée une fois le niveau ouvert');
+      ok(!(await bouton(premiere.id)), `${n2} : première leçon ouverte`);
+      ok(!(await bouton(LCUR.id)), 'le niveau d’avant reste ouvert là où il en était');
+      ok(await p.getAttribute('.hero [data-act="step"]', 'data-id') === premiere.id, '« Continuer » mène au nouveau niveau');
+      const e = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+      ok(e.niveaux?.[n2]?.on === true && Object.keys(e.lessons).length === Object.keys(etat.lessons).length, 'choix enregistré, progression intacte');
+      const d = await debord(p); ok(d === 0, `débordement de ${d}px : niveau ouvert`);
+      await clic(p, `[data-act="refermer-niveau"][data-niveau="${n2}"]`);
+      await p.waitForSelector('.niveau-card');
+      ok(await bouton(premiere.id), 'refermé : de nouveau fermé');
+      joues.push(`ouvrir ${n2}`);
+    }
+    await p.context().close();
+  }
+
   // ---------- Débordements : 412 px (Pixel 7) et 360 px ----------
   for (const w of [0, 360]) {
     const q = await nouvellePage(w);

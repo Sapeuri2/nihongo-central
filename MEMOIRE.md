@@ -200,6 +200,15 @@ Réglages du 2026-11-12, suite (validés) :
   sur le vrai site (scripts dans le scratchpad, à réécrire au besoin).
 - Versions en ligne au 2026-11-12 : grammaire/vocabulaire/kanji moteur **fa1ee3c** ; exo **b300dc5** (noyau identique).
 
+## 8 bis. JLPT N4 bientôt (2026-11-13)
+
+- Il a demandé aux instances grammaire et vocabulaire de construire **tout le N4** (« prends ton temps… le JLPT N4 c'est
+  bientôt »). Il veut **sauter le reste du N5** pour commencer le N4.
+- Fait (validé « je valides ») : carte « 🚀 Commencer le N4 maintenant » dans le moteur (champ `niveaux`, fusion = plus
+  récent ; `stepStatuses` repart à la 1re étape d'un niveau ouvert ; `nextStep` = le niveau le plus avancé ; refermable
+  tant que rien n'est fait dans ce niveau). Apparaît seule quand l'appli a un bloc N4 : pas besoin que tout le N4 soit écrit.
+  Le Challenger prend le niveau ouvert comme niveau en cours. Kanji : déjà au N4, rien ne change pour lui.
+
 ## 9. Ce qui reste (voir BACKLOG.md)
 
 - Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau
