@@ -265,6 +265,32 @@ try {
       const e = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
       ok(e.niveaux?.[n2]?.on === true && Object.keys(e.lessons).length === Object.keys(etat.lessons).length, 'choix enregistré, progression intacte');
       const d = await debord(p); ok(d === 0, `débordement de ${d}px : niveau ouvert`);
+      // Rappels et tests du nouveau niveau : jamais d'exercice d'une leçon pas faite (N5 sauté).
+      const faite = (e, extra = []) => (items[e.id]?.uses?.length ? items[e.id].uses : [items[e.id]?.lecon]).every(u => !u || e.lessons[u]?.done || extra.includes(u));
+      const serie = () => p.evaluate(k => JSON.parse(localStorage.getItem(`${k}:seance`)), KEY);
+      await aller(p, `#/lecon/${premiere.id}`, '.lesson');
+      await clic(p, '[data-act="lesson-ex"]');
+      await p.waitForSelector('.exercise');
+      let st = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+      let ids = (await serie()).queue.map(q => q.id ?? q);
+      const horsLecon = ids.filter(id => !premiere.exercises.some(x => x.id === id));
+      ok(horsLecon.length > 0 && horsLecon.every(id => faite({ id, lessons: st.lessons })), `leçon ${premiere.id} : rappels seulement des leçons faites (${horsLecon.filter(id => !faite({ id, lessons: st.lessons })).slice(0, 4).join(', ')})`);
+      // Toutes les leçons du 1er bloc du niveau faites → test du bloc.
+      const b2 = blocks.find(b => b.level === n2);
+      await p.evaluate(([k, ids]) => { const s = JSON.parse(localStorage.getItem(k)); for (const id of ids) s.lessons[id] = { done: true, best: 0.9, t: Date.now() }; localStorage.setItem(k, JSON.stringify(s)); localStorage.removeItem(`${k}:seance`); }, [KEY, b2.lessons.map(l => l.id)]);
+      await p.reload();
+      await p.waitForSelector('.hero');
+      await clic(p, `.steps [data-type="test"][data-id="${b2.id}"]`);
+      await p.waitForSelector('.exercise');
+      st = await p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+      ids = (await serie()).queue.map(q => q.id ?? q);
+      const mauvais = ids.filter(id => items[id] && !(b2.test || []).some(x => x.id === id) && !faite({ id, lessons: st.lessons }));
+      ok(ids.length > 0 && !mauvais.length, `test du bloc ${b2.id} : aucune question d'une leçon pas faite (${mauvais.slice(0, 4).join(', ')})`);
+      await aller(p, '#/', '.hero');
+      if (await p.$('.card.resume')) await clic(p, '.card.resume [data-act="quit"]');
+      await p.evaluate(([k, ids]) => { const s = JSON.parse(localStorage.getItem(k)); for (const id of ids) delete s.lessons[id]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, b2.lessons.map(l => l.id)]);
+      await p.reload();
+      await p.waitForSelector('.niveau-ouvert');
       await clic(p, `[data-act="refermer-niveau"][data-niveau="${n2}"]`);
       await p.waitForSelector('.niveau-card');
       ok(await bouton(premiere.id), 'refermé : de nouveau fermé');

@@ -208,6 +208,9 @@ Réglages du 2026-11-12, suite (validés) :
   récent ; `stepStatuses` repart à la 1re étape d'un niveau ouvert ; `nextStep` = le niveau le plus avancé ; refermable
   tant que rien n'est fait dans ce niveau). Apparaît seule quand l'appli a un bloc N4 : pas besoin que tout le N4 soit écrit.
   Le Challenger prend le niveau ouvert comme niveau en cours. Kanji : déjà au N4, rien ne change pour lui.
+- 2026-11-15 (signalé par la grammaire) : avec le N4 ouvert en avance, les rappels/tests/examens tiraient des exercices
+  de leçons N5 jamais faites (`available` prenait toutes les leçons de numéro inférieur). Corrigé : si un niveau est ouvert
+  en avance, seulement les exercices dont toutes les leçons `uses` sont faites, ou déjà vus. Test dans `tests/fonctions.mjs`.
 
 ## 9. Ce qui reste (voir BACKLOG.md)
 
