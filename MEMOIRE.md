@@ -54,6 +54,7 @@ Docs voisines : `ARCHITECTURE.md` (technique détaillée), `BACKLOG.md` (demande
 | Vocabulaire | Sapeuri2/nihongo-vocabulaire | …/nihongo-vocabulaire/ | bleu #2a5fa8 | instance contenu |
 | Kanji | Sapeuri2/nihongo-kanji | …/nihongo-kanji/ | vert #2e7d5b | instance contenu |
 | Challenger | Sapeuri2/nihongo-exo | …/nihongo-exo/ | violet #6b3fb5 | moi seul |
+| Mobile (Android) | Sapeuri2/nihongo-mobile | …/nihongo-mobile/ (accueil) + APK | — | moi seul |
 | Central | Sapeuri2/nihongo-central | (pas de site) | — | moi |
 
 - Tous publics (Pages gratuit l'exige). `main` publiée par Pages. **Central** : je travaille sur la branche
@@ -211,6 +212,26 @@ Réglages du 2026-11-12, suite (validés) :
 - 2026-11-15 (signalé par la grammaire) : avec le N4 ouvert en avance, les rappels/tests/examens tiraient des exercices
   de leçons N5 jamais faites (`available` prenait toutes les leçons de numéro inférieur). Corrigé : si un niveau est ouvert
   en avance, seulement les exercices dont toutes les leçons `uses` sont faites, ou déjà vus. Test dans `tests/fonctions.mjs`.
+
+## 8 ter. Appli mobile Android (2026-11-20)
+
+- Demande : une appli mobile regroupant les applis, **nouveau design simple mais beau (avec impeccable)**, et surtout un
+  **widget Kanji** : chaque matin, sans ouvrir l'appli, 4 kanji du niveau en cours. Règle validée : **3 nouveaux qui
+  restent 2 jours + 1 rappel qui reste 1 jour**, ils partent même s'ils ne sont pas maîtrisés. Android. Plan en 3 étapes
+  validé (« Okay ») : 1) base + widget Kanji ; 2) nouveau design (maquette d'abord) ; 3) widgets Vocabulaire (4 mots du
+  jour) et Grammaire (1 point du jour, ⭐ d'abord).
+- Choix techniques : dépôt `nihongo-mobile` géré directement (pas via deployer.mjs). Accueil web publié par Pages sur
+  sapeuri2.github.io/nihongo-mobile/ (même origine → lit les progressions, écrit seulement `nm-widget-v1`) ; il calcule
+  le planning d'un mois (`js/planning.js`, jours passés figés, changement à 6 h) et l'envoie au widget
+  (`NihongoAndroid.setWidgetKanji`). Appli Android en Java sans bibliothèque : WebView sur sapeuri2.github.io (liens
+  extérieurs → navigateur) + `KanjiWidget` (lit le planning, alarme ~6 h, `updatePeriodMillis` 1 h). APK construit par
+  GitHub Actions et publié au lien fixe `releases/download/apk/nihongo.apk` ; signature fixe `android/app/nihongo.keystore`
+  (mot de passe dans build.gradle, dépôt public : acceptable pour une appli perso) — **ne jamais la changer**.
+- Build local possible : SDK Android dans `/home/user/android-sdk` (à réinstaller dans une nouvelle session :
+  cmdline-tools depuis dl.google.com, hôtes dl.google.com et maven.google.com ajoutés à l'environnement « nihongo »).
+  Pas d'émulateur (pas de KVM) : le widget n'est vérifié que par la compilation et lint ; l'utilisateur teste sur son tél.
+- Outils Claude : superpowers et impeccable ajoutés à `.claude/settings.json` du central (chargés aux sessions suivantes) ;
+  claude-mem non installé (compte/essai payant, mémoire locale perdue en cloud).
 
 ## 9. Ce qui reste (voir BACKLOG.md)
 
