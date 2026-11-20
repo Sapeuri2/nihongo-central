@@ -299,6 +299,24 @@ try {
     await p.context().close();
   }
 
+  // ---------- Bouton « menu principal » : seulement dans l'appli Android ----------
+  {
+    const p = await nouvellePage();
+    ok(!(await p.$('.top .accueil-app')), 'sur le web : pas de bouton menu principal');
+    await p.context().close();
+    const ctx = await browser.newContext({ ...devices['Pixel 7'], viewport: { width: 360, height: 780 }, serviceWorkers: 'block' });
+    await ctx.addInitScript(([k, e]) => { window.NihongoAndroid = { setWidgetKanji() {} }; localStorage.setItem(k, JSON.stringify(e)); }, [KEY, etat]);
+    const q = await ctx.newPage();
+    q.on('pageerror', e => errs.push(e.message));
+    await q.goto(URL0);
+    await q.waitForSelector('.top .accueil-app');
+    ok((await q.getAttribute('.top .accueil-app', 'href')) === '../nihongo-mobile/', 'dans l’appli : bouton vers le menu principal');
+    const top = await q.$eval('.top', e => e.scrollWidth - e.clientWidth);
+    ok(top <= 0, `barre du haut trop large avec le bouton menu à 360 px (${top}px)`);
+    joues.push('bouton menu');
+    await ctx.close();
+  }
+
   // ---------- Débordements : 412 px (Pixel 7) et 360 px ----------
   for (const w of [0, 360]) {
     const q = await nouvellePage(w);

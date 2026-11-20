@@ -248,6 +248,13 @@ Réglages du 2026-11-12, suite (validés) :
   Composter), kanji du jour, « Mes lignes » (révisions dues). Widget : papier de billet, rappel orange pointillé.
 - Pas fait : barre de navigation en bas dans l'appli (la maquette en avait une) ; DESIGN.md (documenter impeccable).
 
+- 2026-11-20 (validé, rappel « auto ») : widget personnalisable depuis l'accueil mobile — **Mélanger** (3 autres nouveaux
+  au hasard parmi les kanji pas appris du niveau) et **Choisir mes kanji** (`#/choisir`, grille de tous les kanji du
+  niveau, appris ou non, 3 à cocher) ; le lot garde sa date de fin (`remplacerLot`), les kanji écartés pourront revenir ;
+  rappel toujours automatique (retiré s'il tombe sur un choisi). Bouton Mélanger sur le widget → accueil `#/melanger`.
+  **Petit widget 2×2** (`KanjiWidgetPetit`, mêmes infos). **Bouton « menu principal »** (maison) en haut des 4 applis,
+  seulement dans l'appli Android (`window.NihongoAndroid`) → `../nihongo-mobile/`.
+
 ## 9. Ce qui reste (voir BACKLOG.md)
 
 - Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau
