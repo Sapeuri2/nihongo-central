@@ -233,6 +233,21 @@ Réglages du 2026-11-12, suite (validés) :
 - Outils Claude : superpowers et impeccable ajoutés à `.claude/settings.json` du central (chargés aux sessions suivantes) ;
   claude-mem non installé (compte/essai payant, mémoire locale perdue en cloud).
 
+## 8 quater. Design « billet de train » (2026-11-20, étape 2 de l'appli mobile)
+
+- impeccable utilisé (lu depuis son dépôt cloné ; hôte impeccable.style ajouté à l'environnement « nihongo » pour son
+  tirage). Réponses de l'utilisateur : écran 1 = « Continuer ma leçon » ; design appliqué **appli + sites** ; à éviter :
+  **animations**. PRODUCT.md dans nihongo-mobile. 1er tirage (carnet de sceaux / métro bleu nuit / métro clair) →
+  « autre tirage » ; 2e tirage → il a choisi **le billet de train japonais (切符)** (direction imposée par impeccable).
+  Contrat : `nihongo-mobile/.impeccable/surfaces/index-html.md` (seed:16325e8b2be6a01d).
+- Monde : fond gris de quai #e9ecef, encre bleu-noir #1d2a44, papier de billet saumon #f6e9df à trame diagonale,
+  encoches rondes, orange de quai #e0662b (action, rappel), numéros en cases fixes ; sombre : #10151d / billet #2a221d.
+  Couleurs des applis gardées (G rouge, V bleu, K vert, X violet). Aucune animation.
+- Moteur (style.css + vues.js) : tokens, accueil de chaque appli = billet (encoches, cases du numéro de l'étape), états
+  des étapes en cases. Accueil mobile : billet du jour sur la ligne la plus récemment utilisée (« de K 32 vers K 33 »,
+  Composter), kanji du jour, « Mes lignes » (révisions dues). Widget : papier de billet, rappel orange pointillé.
+- Pas fait : barre de navigation en bas dans l'appli (la maquette en avait une) ; DESIGN.md (documenter impeccable).
+
 ## 9. Ce qui reste (voir BACKLOG.md)
 
 - Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau
