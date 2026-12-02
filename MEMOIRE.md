@@ -260,6 +260,46 @@ Réglages du 2026-11-12, suite (validés) :
   horizontal (gauche → sens caché, droite → japonais caché, sens inverse → tout), case cachée touchée = ligne dévoilée
   (exemple sous le mot caché avec elle). Par défaut tout affiché ; état par leçon, non enregistré. `noyau/js/masque.js`.
 
+## 8 sexies. PROCHAIN CHANTIER : migration GitHub Pages → Vercel (demandé le 2026-12-02, pas commencé)
+
+Pourquoi : l'utilisateur ne veut plus de dépôts publics, sans payer (Pages gratuit exige des dépôts publics).
+Accord de principe donné (« okay »), à faire dans une NOUVELLE session (celle-ci était trop longue). Budget de
+l'utilisateur ≈ 250k tokens : rester économe, pas de déploiements inutiles, pas d'exploration large.
+
+**Règle d'or : ne jamais casser la progression.** Elle vit dans le localStorage de l'origine `sapeuri2.github.io` (clés
+§ 6) et dans les Gists. Une nouvelle origine (Vercel) démarre VIDE : la progression revient seulement par la synchro Gist
+(chaque appli : ⚙️ → clé GitHub ; « Utiliser la clé GitHub de mes autres applis » marche dans la même origine). Donc :
+garder GitHub Pages EN LIGNE pendant toute la transition ; l'utilisateur ne passe ses dépôts en privé (ce qui coupe Pages)
+qu'APRÈS avoir vérifié sa progression sur Vercel.
+
+Plan validé dans les grandes lignes :
+1. L'utilisateur crée un compte Vercel gratuit (Hobby, « Continue with GitHub ») — je ne peux pas le faire. Pour
+   travailler moi-même : Vercel CLI (npm) + jeton via `request_credential` (hôte api.vercel.com ; ajouter aussi
+   vercel.com / *.vercel.app au réseau de l'environnement « nihongo » si besoin), sinon le guider clic par clic.
+2. **Une seule origine pour les 5 applis** (indispensable : Challenger, accueil mobile et widget lisent les clés des
+   autres applis ; chemins relatifs `../nihongo-<appli>/`). Option retenue : un projet Vercel par dépôt (déploiement
+   auto à chaque push sur `main`, les instances ne changent rien) + un projet principal (ex. dépôt `nihongo-mobile` ou
+   un petit dépôt dédié) dont `vercel.json` fait des rewrites externes
+   `/nihongo-grammaire/:path*` → `https://<projet-grammaire>.vercel.app/:path*` (idem vocabulaire, kanji, exo) et sert
+   l'accueil `/nihongo-mobile/`. Garder les mêmes noms de dossiers dans les URL → aucun chemin relatif à changer.
+   Vérifier : service workers (scope par dossier, OK via rewrite), en-têtes de cache, `cache: 'no-cache'` des fetch.
+   Alternative si les rewrites posent problème : un seul dépôt/projet qui assemble les 5 (deployer.mjs l'alimente).
+3. URL en dur à changer (le reste est relatif ; les autres mentions de sapeuri2.github.io ne sont que des commentaires) :
+   - `nihongo-mobile/android/.../MainActivity.java` : `ACCUEIL`, `HOTE` (liens hors de l'hôte → navigateur) ;
+   - `nihongo-mobile/android/.../KanjiWidget.java` : `KANJI_URL` ;
+   - `nihongo-mobile/js/accueil.js` : `APK` (lien de téléchargement) + README ;
+   - APK : un asset de release d'un dépôt PRIVÉ n'est pas téléchargeable par lien → le workflow doit publier l'APK sur
+     Vercel (ex. copier `nihongo.apk` dans le site de l'accueil et pousser, ou build Vercel) ; garder la même signature
+     (`nihongo.keystore`) et le même applicationId. Les données de la WebView changent d'origine : progression
+     re-synchronisée par Gist (prévenir l'utilisateur), planning du widget recalculé à l'ouverture.
+   - `tests/*.mjs` et `tools/deployer.mjs` : la vérification « en ligne » attend `…sapeuri2.github.io/…/moteur-version.json`
+     → pointer vers la nouvelle adresse.
+4. Vérifier sur Vercel : les 5 applis, Challenger (lit les autres), accueil + widget, synchro Gist (api.github.com OK),
+   IA Gemini/Claude (CORS OK depuis n'importe quelle origine).
+5. Seulement alors : l'utilisateur passe les dépôts en privé. GitHub Actions privé : 2 000 min/mois gratuites (APK ≈ 1 min).
+6. Limites à dire : site privé = dépôts privés, mais le site reste accessible à qui a l'adresse (mot de passe = payant).
+   Mettre à jour § 3 (tableau des sites), CLAUDE.md des instances si l'adresse y figure, ARCHITECTURE.md.
+
 ## 9. Ce qui reste (voir BACKLOG.md)
 
 - Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau
