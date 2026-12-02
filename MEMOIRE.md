@@ -255,6 +255,11 @@ Réglages du 2026-11-12, suite (validés) :
   **Petit widget 2×2** (`KanjiWidgetPetit`, mêmes infos). **Bouton « menu principal »** (maison) en haut des 4 applis,
   seulement dans l'appli Android (`window.NihongoAndroid`) → `../nihongo-mobile/`.
 
+## 8 quinquies. Cacher un côté des tableaux (2026-12-02, validé « Yep »)
+- Leçons des 3 applis : barre « Tout · Cacher le sens · Cacher le japonais » sur les tableaux `words`/`vocab`, glissement
+  horizontal (gauche → sens caché, droite → japonais caché, sens inverse → tout), case cachée touchée = ligne dévoilée
+  (exemple sous le mot caché avec elle). Par défaut tout affiché ; état par leçon, non enregistré. `noyau/js/masque.js`.
+
 ## 9. Ce qui reste (voir BACKLOG.md)
 
 - Utilisateur : 4 (liste des kanji vus, par une bulle), 5 (révision du niveau, 50 questions max), 8 (export Anki du niveau

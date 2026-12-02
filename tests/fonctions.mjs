@@ -299,6 +299,46 @@ try {
     await p.context().close();
   }
 
+  // ---------- Cacher un côté des tableaux de mots (boutons, case touchée, glissement) ----------
+  {
+    const avecTable = lessons.find(l => etat.lessons[l.id]?.done && (l.words?.length || (l.sections || []).some(s => s.vocab?.length)));
+    if (avecTable) {
+      const p = await nouvellePage(360);
+      await aller(p, `#/lecon/${avecTable.id}`, '.lesson');
+      ok(await p.$('.masque-barre [data-mode="tout"][aria-pressed="true"]'), 'tableaux : tout affiché par défaut');
+      await clic(p, '.masque-barre [data-mode="fr"]');
+      ok(await p.$eval('.lesson', e => e.classList.contains('masque-fr')), 'cacher le sens');
+      const cache = () => p.$eval('.masque-ligne .c-fr', e => getComputedStyle(e).color === 'rgba(0, 0, 0, 0)');
+      ok(await cache(), 'le sens est invisible');
+      await clic(p, '.masque-ligne .c-fr');
+      ok(await p.$eval('.masque-ligne', e => e.classList.contains('reveal')) && !(await cache()), 'toucher une case cachée dévoile sa ligne');
+      const glisser = dx => p.evaluate(dx => {
+        const t = document.querySelector('.masquable');
+        const r = t.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + 20;
+        const touch = (cx) => new Touch({ identifier: 1, target: t, clientX: cx, clientY: y });
+        t.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [touch(x)], changedTouches: [touch(x)] }));
+        t.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [], changedTouches: [touch(x + dx)] }));
+      }, dx);
+      const rien = () => p.$eval('.lesson', e => !e.classList.contains('masque-jp') && !e.classList.contains('masque-fr'));
+      await glisser(120);
+      ok(await rien(), 'sens caché, glisser dans l’autre sens : tout réaffiché');
+      await glisser(120);
+      ok(await p.$eval('.lesson', e => e.classList.contains('masque-jp')), 'glisser vers la droite : japonais caché');
+      ok(await p.$('.masque-barre [data-mode="jp"][aria-pressed="true"]'), 'les boutons suivent le glissement');
+      await glisser(-120);
+      ok(await rien(), 'japonais caché, glisser dans l’autre sens : tout réaffiché');
+      await glisser(-120);
+      ok(await p.$eval('.lesson', e => e.classList.contains('masque-fr')), 'glisser vers la gauche : sens caché');
+      const d = await debord(p); ok(d === 0, `débordement de ${d}px à 360px : tableau caché`);
+      await aller(p, '#/', '.hero');
+      const autre = lessons.find(l => l !== avecTable && etat.lessons[l.id]?.done && (l.words?.length || (l.sections || []).some(s => s.vocab?.length)));
+      if (autre) { await aller(p, `#/lecon/${autre.id}`, '.lesson'); ok(await p.$eval('.lesson', e => !e.className.includes('masque-')), 'autre leçon : tout réaffiché'); }
+      joues.push('cacher un côté');
+      await p.context().close();
+    }
+  }
+
   // ---------- Bouton « menu principal » : seulement dans l'appli Android ----------
   {
     const p = await nouvellePage();

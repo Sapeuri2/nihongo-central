@@ -1,7 +1,7 @@
 {
   "exclure": [
     "js/app.js", "js/contexte.js", "js/cours.js", "js/progression.js", "js/tirage.js", "js/points-cles.js",
-    "js/seance.js", "js/vues.js", "js/ma-liste.js", "js/bulle.js", "sw.js",
+    "js/seance.js", "js/vues.js", "js/ma-liste.js", "js/bulle.js", "js/masque.js", "sw.js",
     "tools/verifier.mjs", "tools/test-parcours.mjs"
   ],
   "tests": "exo"
