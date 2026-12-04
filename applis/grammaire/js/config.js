@@ -22,10 +22,17 @@ export const CONFIG = {
   reviewSize: 20,
   drillSize: 15,
   maxRetries: 2, // en leçon : nombre de fois qu'une question ratée revient dans la même série
-  focusEvery: 4, // points clés : une question surprise toutes les N questions (leçons, révisions)
-  focusInTests: 3, // points clés : questions ajoutées à chaque test / examen (comptent dans la note)
+  // Points clés (い/な, forme て) : plus de questions surprises dans les séries ni dans les tests depuis les rappels N4
+  // (js/rappels.js). L'antisèche et le défi éclair restent accessibles depuis la bulle.
+  focusEvery: 0, // points clés : une question surprise toutes les N questions (0 = jamais)
+  focusInTests: 0, // points clés : questions ajoutées à chaque test / examen (0 = aucune)
   focusChallengeSize: 10, // points clés : longueur du défi éclair
   autoNext: 0, // ms : après une bonne réponse, passe seul à la question suivante (0 = désactivé)
   listeEnabled: true, // « Ma liste » : mots mis de côté, communs aux applis
   hideBlankTranslation: true, // phrases à trous : traduction cachée derrière « Voir la traduction » jusqu'à la réponse
+
+  // Rappels surprise (js/rappels.js) : QCM du niveau en cours, questions des 3 applis (data/rappels-<niveau>.json).
+  // Passer à 'n3' à la main quand le N3 commence. rappelsKey : statistiques sur l'appareil, ne jamais changer.
+  rappels: 'n4',
+  rappelsKey: 'ng-rappels-v1',
 };

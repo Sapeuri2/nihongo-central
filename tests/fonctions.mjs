@@ -63,7 +63,8 @@ async function nouvellePage(width) {
     if (!sessionStorage.getItem('init')) {
       sessionStorage.setItem('init', '1');
       localStorage.setItem(k, JSON.stringify(e));
-      localStorage.setItem('nv-memo-v1', '{"freq":"jamais"}');
+      localStorage.setItem('nv-rappels-v1', '{"freq":"jamais"}');
+      localStorage.setItem('ng-rappels-v1', '{"freq":"jamais"}');
     }
   }, [KEY, etat]);
   const p = await ctx.newPage();

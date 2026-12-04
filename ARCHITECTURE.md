@@ -40,6 +40,7 @@ et installables sur le téléphone.
 | `js/vues.js` | Vues HTML : accueil, mots, sections, leçon, question, retour, résultat, réglages | central |
 | `js/ma-liste.js` | Ma liste côté interface : étoile, page `#/liste`, questions de révision | central |
 | `js/bulle.js` | Bulle et antisèche des points clés | central |
+| `js/rappels.js`, `js/rappels-banque.js`, `css/rappels.css` | Rappels surprise du niveau (⚡), chargés par `index.html` de la grammaire et du vocabulaire seulement ; questions lues dans `data/rappels-<niveau>.json` des 3 applis | central |
 | `js/ui.js` | Pourcentage, barre de maîtrise, message bref | central |
 | `js/state.js` | Progression (`localStorage`), répétition espacée (Leitner 0–5 : 0/1/3/7/16/35 j), fusion entre appareils, 🔥 | central |
 | `js/sync.js` | Synchro via Gist GitHub (progression de l'appli + Ma liste) | central |
@@ -52,8 +53,7 @@ et installables sur le téléphone.
 | `js/config.js` | Clés de stockage + réglages pédagogiques (valeurs seulement) | central |
 | `moteur-version.json` | Écrit par l'outil de déploiement : version + empreinte de chaque fichier géré | central (outil) |
 | `css/theme.css`, `index.html`, `manifest.webmanifest`, `icons/` | Couleur, nom, icône | central |
-| Vocabulaire : `js/memo.js`, `css/memo.css` | Bulle い/な/て (antisèche, quiz, rappels surprise) | central |
-| Vocabulaire : `tools/test-parcours-init.js` | Coupe les rappels surprise pendant le test | central |
+| Grammaire, vocabulaire : `tools/test-parcours-init.js` | Coupe les rappels surprise pendant le test | central |
 | `data/` | Le contenu | instance |
 | Générateurs et contrôles du contenu | Grammaire : `tools/generer-*.mjs` ; vocabulaire : `tools/contenu/`, `tools/kanji.mjs`, `tools/verifier-appli.mjs` ; kanji : `tools/generer-kanji.mjs`, `tools/ordre-kanji.mjs`, `tools/verifier-appli.mjs` | instance |
 
@@ -80,9 +80,10 @@ ne jamais créer de cycle d'imports (un module n'importe jamais un module plus b
 
 ### Dépendances du code propre à une appli
 
-`js/memo.js` (vocabulaire) importe `esc` et `rich` de `js/text.js`, clique `.top .furi-toggle`, lit la classe
-`body.nofuri`, réutilise les classes `.btn`, `.btn.primary`, `.choice`, `.fb`, et écoute `keydown` en capture.
-Ces noms doivent rester stables (ou être changés en même temps dans `memo.js`).
+`js/rappels.js` importe `CONFIG` (`rappels`, `rappelsKey`, `appId`) et `esc` de `js/text.js`, place le bouton ⚡ avant
+`.top .gear`, réutilise les classes `.btn`, `.btn.primary`, `.choice`, `.fb`, `.blank`, et écoute `keydown` en capture.
+Ces noms doivent rester stables (ou être changés en même temps dans `rappels.js`). `tools/verifier.mjs` importe
+`verifierBanque` de `js/rappels-banque.js` (module sans page).
 
 ## Données à ne jamais casser
 
@@ -91,7 +92,8 @@ Ces noms doivent rester stables (ou être changés en même temps dans `memo.js`
 | Clé | Contenu | Appli |
 | --- | --- | --- |
 | `ng-state-v1`, `ng-state-v1:seance`, `ng-sync` | Progression, série en cours, clé GitHub + id du Gist | grammaire |
-| `nv-state-v1`, `nv-state-v1:seance`, `nv-sync`, `nv-memo-v1` | Idem + statistiques de la bulle (non synchronisées) | vocabulaire |
+| `ng-rappels-v1` | Statistiques des rappels surprise (non synchronisées) | grammaire |
+| `nv-state-v1`, `nv-state-v1:seance`, `nv-sync`, `nv-rappels-v1` | Idem + statistiques des rappels surprise (non synchronisées) ; `nv-memo-v1` (ancienne bulle) n'est plus que lu une fois | vocabulaire |
 | `nk-state-v1`, `nk-state-v1:seance`, `nk-sync` | Idem | kanji |
 | `nihongo-ma-liste-v1`, `nihongo-ma-liste-gist` | Ma liste, **commune aux trois applis** | toutes |
 

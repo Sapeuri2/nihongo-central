@@ -1,0 +1,73 @@
+// Rappels surprise : format des fichiers data/rappels-<niveau>.json, mise en forme, tirage (js/rappels-banque.js).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { brut, choixHTML, phraseHTML, questionsValides, tirer, txt, verifierBanque } from '../noyau/js/rappels-banque.js';
+
+const bonne = {
+  id: 'g4-r001',
+  q: 'Choisis la forme qui convient.',
+  jp: '{雨|あめ}が＿、{試合|しあい}は{中止|ちゅうし}になるそうです。',
+  choices: ['{降|ふ}ったら', '{降|ふ}って', '{降|ふ}るので', '{降|ふ}らないで'],
+  a: 0,
+  fr: 'S\'il pleut, il paraît que le match sera annulé.',
+  explain: '〜たら : condition.',
+  notions: ['〜たら', '〜そうです'],
+};
+
+test('une question bien écrite passe', () => {
+  assert.deepEqual(verifierBanque({ niveau: 'N4', questions: [bonne] }, 'g'), []);
+});
+
+test('les erreurs de format sont signalées', () => {
+  const cas = [
+    [{ ...bonne, a: 4 }, /hors limites/],
+    [{ ...bonne, choices: ['a', 'b', 'c', 'd', 'e'] }, /entre 2 et 4/],
+    [{ ...bonne, choices: ['{来|き}て', '{来|く}て'] }, /identiques/],
+    [{ ...bonne, explain: '' }, /explication/],
+    [{ ...bonne, notions: ['〜たら'] }, /2 notions/],
+    [{ ...bonne, jp: '{雨|あめ が＿' }, /furigana mal formés/],
+    [{ ...bonne, jp: '＿が＿', choices: ['a', 'b'] }, /tableau de 2/],
+    [{ ...bonne, jp: '=={駅|えき}==の{前|まえ}', choices: ['えき', 'いき'] }, /kanji à lire/],
+  ];
+  for (const [q, re] of cas) {
+    const errs = verifierBanque({ questions: [bonne, q].map((x, i) => ({ ...x, id: `g4-r00${i}` })) }, 'g');
+    assert.ok(errs.some(e => re.test(e)), `${re} attendu, obtenu : ${errs.join(' / ') || 'rien'}`);
+  }
+  assert.match(verifierBanque({ questions: [{ ...bonne, id: 'v4-r001' }] }, 'g').join(), /commencer par « g »/);
+  assert.match(verifierBanque({ questions: [bonne, bonne] }).join(), /id en double/);
+  assert.match(verifierBanque({})[0], /questions/);
+});
+
+test('plusieurs trous : un tableau de morceaux par choix', () => {
+  const q = { ...bonne, jp: '{本|ほん}を＿ながら、{音楽|おんがく}を＿。', choices: [['{読|よ}み', '{聞|き}きます'], ['{読|よ}んで', '{聞|き}きます']] };
+  assert.deepEqual(verifierBanque({ questions: [q] }), []);
+  assert.equal(brut(q.choices[0][0]), '読み');
+  assert.match(choixHTML(q.choices[0]), /読<span class="r-yomi">（よ）<\/span><\/span>み .*….*聞.*きます$/);
+  const h = phraseHTML(q, q.choices[0]);
+  assert.equal((h.match(/class="blank filled"/g) || []).length, 2);
+  assert.equal((phraseHTML(q).match(/class="blank"/g) || []).length, 2);
+});
+
+test('furigana entre parenthèses à côté du kanji, texte échappé', () => {
+  assert.equal(txt('{雨|あめ}'), '<span class="r-mot">雨<span class="r-yomi">（あめ）</span></span>');
+  assert.equal(txt('<b>'), '&lt;b&gt;');
+  assert.equal(txt('==駅=='), '<mark>駅</mark>');
+});
+
+test('questions invalides écartées, les autres servent', () => {
+  const qs = questionsValides({ questions: [bonne, { ...bonne, id: 'g4-r002', a: 9 }] }, 'grammaire');
+  assert.deepEqual(qs.map(q => q.id), ['g4-r001']);
+  assert.equal(qs[0].appli, 'grammaire');
+  assert.deepEqual(questionsValides(null, 'kanji'), []);
+});
+
+test('tirage : les récentes sont écartées, les ratées reviennent plus', () => {
+  const qs = ['a', 'b', 'c'].map(id => ({ id }));
+  for (let i = 0; i < 50; i++) assert.notEqual(tirer(qs, {}, ['a', 'b']).id, 'a');
+  assert.equal(tirer(qs, {}, ['a', 'b', 'c'], () => 0).id, 'a'); // toutes récentes : on tire quand même
+  const stats = { a: { ok: 5, ko: 0 }, b: { ok: 0, ko: 4 }, c: { ok: 5, ko: 0 } };
+  let b = 0;
+  for (let i = 0; i < 2000; i++) if (tirer(qs, stats, [], Math.random).id === 'b') b++;
+  assert.ok(b > 1200, `la question ratée devrait sortir le plus souvent (${b}/2000)`);
+  assert.equal(tirer([], {}), null);
+});

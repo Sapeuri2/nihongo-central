@@ -7,8 +7,8 @@ export const COURS = ['grammaire', 'vocabulaire', 'kanji'];
 
 // Valeurs de js/config.js de chaque appli.
 export const CLES_APPLI = {
-  grammaire: { storageKey: 'ng-state-v1', syncKey: 'ng-sync', gistFile: 'nihongo-grammaire-progression.json', appId: 'grammaire' },
-  vocabulaire: { storageKey: 'nv-state-v1', syncKey: 'nv-sync', gistFile: 'nihongo-vocabulaire-progression.json', appId: 'vocabulaire' },
+  grammaire: { storageKey: 'ng-state-v1', syncKey: 'ng-sync', gistFile: 'nihongo-grammaire-progression.json', appId: 'grammaire', rappelsKey: 'ng-rappels-v1' },
+  vocabulaire: { storageKey: 'nv-state-v1', syncKey: 'nv-sync', gistFile: 'nihongo-vocabulaire-progression.json', appId: 'vocabulaire', rappelsKey: 'nv-rappels-v1' },
   kanji: { storageKey: 'nk-state-v1', syncKey: 'nk-sync', gistFile: 'nihongo-kanji-progression.json', appId: 'kanji' },
   exo: { storageKey: 'nx-state-v1', syncKey: 'nx-sync', gistFile: 'nihongo-exo-progression.json', appId: 'exo' },
 };

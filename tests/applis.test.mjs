@@ -1,5 +1,5 @@
 // Chaque appli montée (noyau + code propre) : clés de stockage inchangées, cache hors ligne complet,
-// imports présents, et ce dont dépend le code propre au vocabulaire (bulle js/memo.js).
+// imports présents, et ce dont dépendent les rappels surprise (js/rappels.js, grammaire et vocabulaire).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -57,13 +57,25 @@ for (const appli of APPLIS) {
   });
 }
 
-test('vocabulaire : ce dont dépend la bulle js/memo.js existe dans le noyau', () => {
-  const dir = monter('vocabulaire');
-  const text = readFileSync(join(dir, 'js/text.js'), 'utf8');
-  for (const f of ['esc', 'rich']) assert.match(text, new RegExp(`export function ${f}\\b`), `js/text.js doit exporter ${f}`);
-  const code = jsDu(dir).filter(f => f !== 'memo.js').map(f => readFileSync(join(dir, 'js', f), 'utf8')).join('\n');
-  assert.ok(code.includes("className: 'furi-toggle jp'"), 'le bouton 漢 (.furi-toggle) doit exister');
-  assert.ok(code.includes("classList.toggle('nofuri'"), 'la classe body.nofuri doit exister');
-  const css = readFileSync(join(dir, 'css/style.css'), 'utf8');
-  for (const c of ['.btn', '.choice', '.fb', '.top']) assert.ok(css.includes(c), `classe ${c} utilisée par la bulle`);
-});
+for (const appli of ['grammaire', 'vocabulaire']) {
+  test(`${appli} : les rappels surprise (js/rappels.js) sont branchés et ce dont ils dépendent existe`, () => {
+    const dir = monter(appli);
+    const html = readFileSync(join(dir, 'index.html'), 'utf8');
+    assert.ok(html.includes('src="js/rappels.js"') && html.includes('href="css/rappels.css"'), 'index.html charge js/rappels.js et css/rappels.css');
+    const cfg = readFileSync(join(dir, 'js/config.js'), 'utf8');
+    assert.match(cfg, /^\s*rappels: 'n\d'/m, 'config.js : rappels (niveau)');
+    const text = readFileSync(join(dir, 'js/text.js'), 'utf8');
+    assert.match(text, /export function esc\b/, 'js/text.js doit exporter esc');
+    const css = readFileSync(join(dir, 'css/style.css'), 'utf8');
+    for (const c of ['.btn', '.choice', '.fb', '.blank', '.top', '.gear']) assert.ok(css.includes(c), `classe ${c} utilisée par les rappels`);
+    assert.ok(!existsSync(join(dir, 'js/memo.js')), 'l\'ancienne bulle い/な/て (js/memo.js) a disparu');
+  });
+}
+
+for (const appli of ['kanji', 'exo']) {
+  test(`${appli} : pas de rappels surprise`, () => {
+    const dir = monter(appli);
+    assert.ok(!readFileSync(join(dir, 'index.html'), 'utf8').includes('rappels'), 'index.html ne charge pas les rappels');
+    assert.ok(!/^\s*rappels:/m.test(readFileSync(join(dir, 'js/config.js'), 'utf8')), 'config.js sans rappels');
+  });
+}

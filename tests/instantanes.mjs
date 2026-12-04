@@ -75,7 +75,8 @@ await ctx.addInitScript(({ KEYS, etat, liste }) => {
     localStorage.clear();
     localStorage.setItem(KEYS.storageKey, JSON.stringify(etat));
     localStorage.setItem('nihongo-ma-liste-v1', JSON.stringify(liste));
-    localStorage.setItem('nv-memo-v1', '{"freq":"jamais"}');
+    localStorage.setItem('nv-rappels-v1', '{"freq":"jamais"}');
+    localStorage.setItem('ng-rappels-v1', '{"freq":"jamais"}');
   }
 }, { KEYS, etat, liste });
 const page = await ctx.newPage();
