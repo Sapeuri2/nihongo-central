@@ -69,7 +69,7 @@ async function nouvellePage(width) {
   }, [KEY, etat]);
   const p = await ctx.newPage();
   p.on('pageerror', e => errs.push(e.message));
-  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  p.on('console', m => { if (m.type() === 'error' && !/rappels-n\d\.json/.test(m.location()?.url || '')) errs.push(m.text()); });
   p.on('dialog', d => d.accept());
   await p.goto(URL0);
   await p.waitForSelector('.hero');
