@@ -26,7 +26,7 @@ Applis : G = grammaire, V = vocabulaire, K = kanji, C = central.
 | 7 | Bouton « Leçon suivante » sur une leçon déjà faite | G V K | code | fait (2026-11-10) | Si l'étape suivante est un test ? Aussi sur l'écran de résultat ? |
 | 8 | Export Anki du niveau en cours jusqu'à ma leçon | K (V ?) | code | à préciser | Leçon validée ou en cours ? Verso ? Emplacement du bouton ? Vocabulaire aussi ? |
 | 9 | Défilement : leçon ouverte en haut ; retour à l'accueil à l'endroit cliqué | G V K | code | fait (2026-11-10) | Aussi avec le bouton retour du téléphone ? |
-| 10 | Rappels surprise : plus de い/な/ます/て ; QCM sur **tout le N4** mêlant plusieurs notions (grammaire, vocabulaire, kanji avec furigana entre parenthèses), bloquant jusqu'à la bonne réponse, dans la grammaire et le vocabulaire ; ancienne bulle supprimée ; niveau changé à la main (N3) | G V (+ contenu K) | code + contenu | code prêt (2026-12-04, pas encore déployé) ; contenu : chaque instance écrit `data/rappels-n4.json` | — |
+| 10 | Rappels surprise : plus de い/な/ます/て ; QCM sur **tout le N4** mêlant plusieurs notions (grammaire, vocabulaire, kanji avec furigana entre parenthèses), bloquant jusqu'à la bonne réponse, dans la grammaire et le vocabulaire ; ancienne bulle supprimée ; niveau changé à la main (N3) | G V (+ contenu K) | code + contenu | fait (2026-12-07, moteur 7bdf9ff) ; contenu : G 151, V 201, K 178 questions | — |
 
 Ordre : 9, 7, 2, 3, 6 (faits), puis 4, 5, 8, puis 1.
 
