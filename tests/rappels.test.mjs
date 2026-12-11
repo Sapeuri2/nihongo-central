@@ -42,14 +42,14 @@ test('plusieurs trous : un tableau de morceaux par choix', () => {
   const q = { ...bonne, jp: '{本|ほん}を＿ながら、{音楽|おんがく}を＿。', choices: [['{読|よ}み', '{聞|き}きます'], ['{読|よ}んで', '{聞|き}きます']] };
   assert.deepEqual(verifierBanque({ questions: [q] }), []);
   assert.equal(brut(q.choices[0][0]), '読み');
-  assert.match(choixHTML(q.choices[0]), /読<span class="r-yomi">（よ）<\/span><\/span>み .*….*聞.*きます$/);
+  assert.equal(choixHTML(q.choices[0]), '<ruby>読<rt>よ</rt></ruby>み <span class="r-sep">…</span> <ruby>聞<rt>き</rt></ruby>きます');
   const h = phraseHTML(q, q.choices[0]);
   assert.equal((h.match(/class="blank filled"/g) || []).length, 2);
   assert.equal((phraseHTML(q).match(/class="blank"/g) || []).length, 2);
 });
 
-test('furigana entre parenthèses à côté du kanji, texte échappé', () => {
-  assert.equal(txt('{雨|あめ}'), '<span class="r-mot">雨<span class="r-yomi">（あめ）</span></span>');
+test('furigana au-dessus du kanji, texte échappé', () => {
+  assert.equal(txt('{雨|あめ}'), '<ruby>雨<rt>あめ</rt></ruby>');
   assert.equal(txt('<b>'), '&lt;b&gt;');
   assert.equal(txt('==駅=='), '<mark>駅</mark>');
 });
@@ -80,7 +80,7 @@ test('kanji connus (N5 + 20 % du début du N4 + leçons faites) : sans lecture, 
   assert.deepEqual([...s].sort(), [...'日本人町村'].sort());
   assert.ok(kanjiConnus(carte, ['k4-02']).has('運'));
   assert.equal(kanjiConnus(null), null);
-  assert.equal(txt('{日本|にほん}', s), '<span class="r-mot r-cache" data-yomi="にほん">日本</span>');
-  assert.match(txt('{日本語|にほんご}', s), /（にほんご）/); // 語 inconnu : lecture affichée
-  assert.match(txt('{日本|にほん}'), /（にほん）/); // sans liste : lecture affichée
+  assert.equal(txt('{日本|にほん}', s), '<ruby class="r-cache">日本<rt>にほん</rt></ruby>');
+  assert.equal(txt('{日本語|にほんご}', s), '<ruby>日本語<rt>にほんご</rt></ruby>'); // 語 inconnu : furigana affichés
+  assert.equal(txt('{日本|にほん}'), '<ruby>日本<rt>にほん</rt></ruby>'); // sans liste : furigana affichés
 });

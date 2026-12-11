@@ -13,7 +13,7 @@
 //     "explain": "…",                         // obligatoire : pourquoi c'est juste ET pourquoi les autres sont faux
 //     "notions": ["〜たら", "〜そうです (ouï-dire)"] // au moins 2 notions du niveau
 // } ] }
-// Furigana : {漢字|かんじ}, affiché « 漢字（かんじ） », ou « 漢字 » seul si ses kanji sont déjà étudiés (appli kanji). Kanji à lire : ==漢字== sans furigana.
+// Furigana : {漢字|かんじ}, au-dessus du kanji ; cachés (lecture au toucher) si ses kanji sont déjà connus. Kanji à lire : ==漢字== sans furigana.
 
 import { esc } from './text.js';
 
@@ -24,16 +24,16 @@ export const LETTRES = { g: 'grammaire', v: 'vocabulaire', k: 'kanji' };
 const KANJI = /[㐀-鿿]/;
 
 // Texte du contenu → HTML : **gras**, ==surligné==, et {漢字|かんじ} :
-// - kanji tous connus (`connus`, ensemble de kanji) : le mot seul, lecture cachée (touchée → affichée) ;
-// - sinon : furigana entre parenthèses à côté du kanji.
+// - kanji tous connus (`connus`, ensemble de kanji) : furigana cachés (kanji touché → affichés) ;
+// - sinon : furigana au-dessus du kanji, comme dans le reste de l'appli.
 const KANJI_G = /[㐀-鿿]/g;
 export const tousConnus = (mot, connus) => !!connus && (mot.match(KANJI_G) || []).every(c => connus.has(c));
 
 export function txt(s, connus = null) {
   return esc(s)
     .replace(/\{([^|{}]+)\|([^{}]+)\}/g, (_, k, r) => (tousConnus(k, connus)
-      ? `<span class="r-mot r-cache" data-yomi="${r}">${k}</span>`
-      : `<span class="r-mot">${k}<span class="r-yomi">（${r}）</span></span>`))
+      ? `<ruby class="r-cache">${k}<rt>${r}</rt></ruby>`
+      : `<ruby>${k}<rt>${r}</rt></ruby>`))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/==(.+?)==/g, '<mark>$1</mark>');
 }

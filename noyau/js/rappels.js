@@ -20,7 +20,7 @@ const APPLIS = ['grammaire', 'vocabulaire', 'kanji'];
 const NOMS = { grammaire: 'Grammaire', vocabulaire: 'Vocabulaire', kanji: 'Kanji' };
 
 let questions = [];
-let connus = null; // kanji déjà étudiés : affichés sans lecture (touchés → lecture)
+let connus = null; // kanji déjà étudiés : furigana cachés (kanji touché → furigana)
 let parAppli = {};
 let mem = null;
 let box = null;
@@ -109,8 +109,8 @@ function viewPanneau() {
   <p class="small muted">Un QCM surgit pendant que tu utilises l'appli. Chaque question mélange plusieurs notions
     du ${niveau()} (grammaire, vocabulaire, kanji), même celles que tu n'as pas encore vues.
     Il ne se ferme qu'après une bonne réponse.</p>
-  <p class="small muted">Les kanji du N5, du début du N4 et des leçons faites dans l'appli kanji n'ont pas de lecture :
-    touche-les pour la voir. Les autres ont leur lecture entre parenthèses.</p>
+  <p class="small muted">Les kanji du N5, du début du N4 et des leçons faites dans l'appli kanji n'ont pas de furigana :
+    touche-les pour les voir. Les autres ont leurs furigana au-dessus.</p>
   <section class="r-card"><h3>Fréquence</h3>
     <div class="r-seg">${Object.keys(FREQ).map(f => `<button data-r="freq" data-f="${f}" class="${mem.freq === f ? 'on' : ''}">${f}</button>`).join('')}</div>
   </section>
@@ -237,7 +237,7 @@ async function init() {
   box.innerHTML = '<div class="r-box" role="dialog" aria-modal="true"></div>';
   box.addEventListener('click', e => {
     if (e.target === box) return onAct('close');
-    // Kanji connu touché (hors bouton de choix) : affiche ou cache sa lecture.
+    // Kanji connu touché (hors bouton de choix) : affiche ou cache ses furigana.
     const cache = e.target.closest('.r-cache');
     if (cache && !cache.closest('button')) return cache.classList.toggle('vu');
     const el = e.target.closest('[data-r]');
