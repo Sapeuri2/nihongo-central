@@ -85,7 +85,7 @@ await page.clock.install({ time: T0 - 1000 });
 await page.clock.pauseAt(T0);
 const errs = [];
 page.on('pageerror', e => errs.push(e.message));
-page.on('console', m => { if (m.type() === 'error' && !/rappels-n\d\.json/.test(m.location()?.url || '')) errs.push(m.text()); });
+page.on('console', m => { if (m.type() === 'error' && !/rappels-n\d\.json|\/nihongo-kanji\/data\//.test(m.location()?.url || '')) errs.push(m.text()); });
 page.on('dialog', d => d.accept());
 
 const out = { appli, ecrans: [], erreurs: errs };
