@@ -32,6 +32,9 @@ html.rappel-open { overflow: hidden; }
 .r-mot { white-space: nowrap; }
 .r-yomi { font-size: .7em; color: var(--muted); font-weight: 400; }
 .choice .r-yomi { font-size: .65em; }
+.r-cache { cursor: pointer; }
+.r-cache.vu::after { content: "（" attr(data-yomi) "）"; font-size: .7em; color: var(--muted); font-weight: 400; }
+.choice .r-cache.vu::after { content: none; }
 .r-sep { color: var(--muted); }
 .r-choices { margin-top: 10px; }
 .r-choices .choice { line-height: 1.6; }

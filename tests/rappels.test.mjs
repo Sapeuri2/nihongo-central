@@ -71,3 +71,16 @@ test('tirage : les récentes sont écartées, les ratées reviennent plus', () =
   assert.ok(b > 1200, `la question ratée devrait sortir le plus souvent (${b}/2000)`);
   assert.equal(tirer([], {}), null);
 });
+
+test('kanji connus (N5 + 20 % du début du N4 + leçons faites) : sans lecture, touchables', async () => {
+  const { kanjiConnus, kanjiDeLecon } = await import('../noyau/js/rappels-banque.js');
+  assert.equal(kanjiDeLecon({ sections: [{ h: '町 · ville' }, { h: 'Révision' }, { h: '村 · village' }] }), '町村');
+  const carte = { n5: '日本人', lecons: { 'k4-01': '町村市区県', 'k4-02': '歩走止進運' } }; // 10 kanji N4 → 2 au début
+  const s = kanjiConnus(carte);
+  assert.deepEqual([...s].sort(), [...'日本人町村'].sort());
+  assert.ok(kanjiConnus(carte, ['k4-02']).has('運'));
+  assert.equal(kanjiConnus(null), null);
+  assert.equal(txt('{日本|にほん}', s), '<span class="r-mot r-cache" data-yomi="にほん">日本</span>');
+  assert.match(txt('{日本語|にほんご}', s), /（にほんご）/); // 語 inconnu : lecture affichée
+  assert.match(txt('{日本|にほん}'), /（にほん）/); // sans liste : lecture affichée
+});
